@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-29",
+  "display_date": "Sunday, November 29, 2026",
+  "generated_at": "2026-11-29T12:00:13+00:00",
+  "sections": {
+    "word": {
+      "word": "extraneous",
+      "part_of_speech": "adjective",
+      "definition": "Something described as extraneous does not form a necessary part of something else, and may also therefore be considered irrelevant or unimportant (as in “extraneous details”).",
+      "url": "https://www.merriam-webster.com/word-of-the-day/extraneous-2026-11-29"
+    },
+    "sports_fact": {
+      "text": "Cal Ripken Jr. played 2,632 consecutive games over 16 years — a record many believe will never be broken.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Capitals",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-11-29T00:00:00+00:00",
+            "team_score": "1",
+            "opp_score": "4",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Penguins",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "label": "Wed 12/2, 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": {
+            "opponent": "LAFC",
+            "is_home": false,
+            "venue": "BMO Stadium",
+            "datetime_utc": "2026-11-29T01:30:00+00:00",
+            "team_score": "1",
+            "opp_score": "4",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "LAFC",
+            "is_home": true,
+            "venue": "Energizer Park",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "label": "Wed 12/2, 7:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Biology Is Outsmarting Investors Betting Billions on AI Drugs",
+      "summary": "The tech industry’s recent history is fueling hopes that as AI models become more powerful, intractable problems will become solvable. But drug discovery is messier than that.",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "I am almost inclined to set it up as a canon that a children's story which is enjoyed only by children is a bad children's story. The good ones last.",
+      "author": "C. S. Lewis"
+    },
+    "history": {
+      "year": 1961,
+      "text": "Enos, a chimpanzee, is launched into space. The spacecraft orbits the Earth twice and splashes down off the coast of Puerto Rico."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
