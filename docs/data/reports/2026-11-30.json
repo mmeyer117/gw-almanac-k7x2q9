@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-30",
+  "display_date": "Monday, November 30, 2026",
+  "generated_at": "2026-11-30T12:00:20+00:00",
+  "sections": {
+    "word": {
+      "word": "googol",
+      "part_of_speech": "noun",
+      "definition": "Googol refers to the figure 1 followed by 100 zeros equal to 10 100 .",
+      "url": "https://www.merriam-webster.com/word-of-the-day/googol-2026-11-30"
+    },
+    "sports_fact": {
+      "text": "The 1906 Cubs won 116 games and lost the World Series to the crosstown White Sox — a team nicknamed the 'Hitless Wonders' for their league-worst batting average.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Penguins",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "label": "Wed 12/2, 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "LAFC",
+            "is_home": true,
+            "venue": "Energizer Park",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "label": "Wed 12/2, 7:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Tech Stocks Set to Keep Regaining Ground",
+      "summary": "Talk of multibillion-dollar market stabilization boosts South Korean stocks",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Nazism and Communism imagine themselves as exact opposites. They are at each other’s throats wherever they exist all over the world. They actually breed each other; for the reaction against Communism is Nazism, and beneath Nazism or Fascism Communism stirs convulsively. Yet they are similar in all essentials. First of all, their simplicity is remarkable. You leave out God and put in the Devil; you leave out love and put in hate; and everything thereafter works quite straightforwardly and logically. They are, in fact, as alike as two peas. Tweedledum and Tweedledee are two quite distinctive personalities compared to these two rival religions.",
+      "author": "Winston Churchill"
+    },
+    "history": {
+      "year": 1947,
+      "text": "Civil War in Mandatory Palestine begins, leading up to the creation of the State of Israel and the 1948 Arab–Israeli War."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": true
+    },
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
