@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-01",
+  "display_date": "Tuesday, December 1, 2026",
+  "generated_at": "2026-12-01T12:00:15+00:00",
+  "sections": {
+    "word": {
+      "word": "cerebral",
+      "part_of_speech": "adjective",
+      "definition": "Cerebral describes things that are related to the mind rather than to feelings, or in other words things that are intellectual rather than emotional in nature.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/cerebral-2026-12-01"
+    },
+    "sports_fact": {
+      "text": "Ichiro Suzuki collected 262 hits in 2004, breaking an 84-year-old single-season record — and he didn't reach MLB until he was 27.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Penguins",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "label": "Tomorrow 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "LAFC",
+            "is_home": true,
+            "venue": "Energizer Park",
+            "datetime_utc": "2026-12-03T01:30:00+00:00",
+            "label": "Tomorrow 7:30 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Stock Futures Advance as Markets Continue to Stabilize",
+      "summary": "Nvidia CEO Jensen Huang to give lawmakers closed-door briefing",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Even as a baby I quickly learned to crawl out of my crib. … They'd put up barriers but I learned how to go over them.",
+      "author": "Mary Martin"
+    },
+    "history": {
+      "year": 1971,
+      "text": "Cambodian Civil War: Khmer Rouge rebels intensify assaults on Cambodian government positions, forcing their retreat from Kompong Thmar and nearby Ba Ray."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Max"
+    }
+  }
+}
