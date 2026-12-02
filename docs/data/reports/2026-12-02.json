@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "display_date": "Wednesday, December 2, 2026",
+  "generated_at": "2026-12-02T10:57:12+00:00",
+  "sections": {
+    "word": {
+      "word": "irrupt",
+      "part_of_speech": "verb",
+      "definition": "To irrupt is to rush in forcibly or violently.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/irrupt-2026-12-02"
+    },
+    "sports_fact": {
+      "text": "Connie Mack managed the Philadelphia Athletics for 50 consecutive seasons, wearing a suit and tie in the dugout the entire time.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Penguins",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "label": "Today 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "LAFC",
+            "is_home": true,
+            "venue": "Energizer Park",
+            "datetime_utc": "2026-12-03T01:30:00+00:00",
+            "label": "Today 7:30 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Tech Rebound Stalls After Jensen Huang's Testimony",
+      "summary": "Nasdaq futures drop 1%",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "I decided to be an actor because I thought it would be a lot better than working in a factory, which I was doing at the time. I just set out to do it and I never expected any money or any fame.",
+      "author": "Michael Caine"
+    },
+    "history": {
+      "year": 1961,
+      "text": "In a nationally broadcast speech, Cuban leader Fidel Castro declares that he is a Marxist–Leninist and that Cuba will adopt Communism."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
