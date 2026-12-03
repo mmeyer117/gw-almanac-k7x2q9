@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-03",
+  "display_date": "Thursday, December 3, 2026",
+  "generated_at": "2026-12-03T12:00:17+00:00",
+  "sections": {
+    "word": {
+      "word": "maelstrom",
+      "part_of_speech": "noun",
+      "definition": "A maelstrom is a powerful often violent whirlpool that sucks in objects within a given radius.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/maelstrom-2026-12-03"
+    },
+    "sports_fact": {
+      "text": "In 1982, Joel Youngblood got hits for two different teams in two different cities on the same day — traded mid-day from the Mets, he flew to Philadelphia and singled for the Expos that night.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Penguins",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-03T01:00:00+00:00",
+            "team_score": "2",
+            "opp_score": "3",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Blackhawks",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-05T01:00:00+00:00",
+            "label": "Tomorrow 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": {
+            "opponent": "LAFC",
+            "is_home": true,
+            "venue": "Energizer Park",
+            "datetime_utc": "2026-12-03T01:30:00+00:00",
+            "team_score": "1",
+            "opp_score": "0",
+            "won": true,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Dallas",
+            "is_home": false,
+            "venue": "Toyota Stadium",
+            "datetime_utc": "2026-12-06T20:30:00+00:00",
+            "label": "Sun 12/6, 2:30 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Bitcoin Tumbles on Fears AI Could Crack Crypto",
+      "summary": "Tech rebound pauses as investors await Nvidia CEO's testimony and jobs report",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "You only have to do a very few things right in your life so long as you don't do too many things wrong.",
+      "author": "Warren Buffett"
+    },
+    "history": {
+      "year": 1881,
+      "text": "The first issue of Tamperean daily newspaper Aamulehti (\"Morning Paper\") is published."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
