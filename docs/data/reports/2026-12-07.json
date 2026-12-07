@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-07",
+  "display_date": "Monday, December 7, 2026",
+  "generated_at": "2026-12-07T12:00:14+00:00",
+  "sections": {
+    "word": {
+      "word": "debonair",
+      "part_of_speech": "adjective",
+      "definition": "Debonair describes someone who may, by definition, also be called fashionable, attractive, and confident.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/debonair-2026-12-07"
+    },
+    "sports_fact": {
+      "text": "Yogi Berra won 10 World Series rings as a player — more than any other player in history, and more than 24 of the 30 current franchises.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Predators",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-06T22:00:00+00:00",
+            "team_score": "5",
+            "opp_score": "4",
+            "won": true,
+            "draw": false,
+            "overtime": "OT"
+          },
+          "next": {
+            "opponent": "Avalanche",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-09T01:00:00+00:00",
+            "label": "Tomorrow 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": {
+            "opponent": "Dallas",
+            "is_home": false,
+            "venue": "Toyota Stadium",
+            "datetime_utc": "2026-12-06T20:30:00+00:00",
+            "team_score": "2",
+            "opp_score": "0",
+            "won": true,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Vancouver",
+            "is_home": false,
+            "venue": "BC Place",
+            "datetime_utc": "2026-12-13T02:00:00+00:00",
+            "label": "Sat 12/12, 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Tech Stocks Dominate First Extended Trading Session",
+      "summary": "Nvidia shares drop premarket; bitcoin regains ground but remains below $50,000",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "In the course of twenty crowded years one parts with many illusions. I did not wish to lose the early ones. Some memories are realities, and are better than anything that can ever happen to one again.",
+      "author": "Willa Cather"
+    },
+    "history": {
+      "year": 1944,
+      "text": "An earthquake along the coast of Wakayama Prefecture in Japan causes a tsunami which kills 1,223 people."
+    },
+    "spotlight": {
+      "persona": "Archie",
+      "is_new": true
+    },
+    "song": {
+      "persona": "Jonas"
+    }
+  }
+}
