@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "display_date": "Tuesday, December 8, 2026",
+  "generated_at": "2026-12-08T12:00:21+00:00",
+  "sections": {
+    "word": {
+      "word": "vis-à-vis",
+      "part_of_speech": "preposition",
+      "definition": "Vis-à-vis is a preposition meaning “in relation to.” It can also be used to mean “as compared with.”",
+      "url": "https://www.merriam-webster.com/word-of-the-day/vis-vis-2026-12-08"
+    },
+    "sports_fact": {
+      "text": "Mariano Rivera is the only player ever elected to the Hall of Fame unanimously — and he did it throwing essentially one pitch for 19 years.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Avalanche",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-09T01:00:00+00:00",
+            "label": "Today 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "Vancouver",
+            "is_home": false,
+            "venue": "BC Place",
+            "datetime_utc": "2026-12-13T02:00:00+00:00",
+            "label": "Sat 12/12, 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Stock Futures Point to Tech Rebound",
+      "summary": "Tesla shares on course to slip again",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "You will rise You'll return The phoenix from the flame You will learn You will rise You'll return Being what you are There is no other Troy For you to burn.",
+      "author": "Sinéad O'Connor"
+    },
+    "history": {
+      "year": 1922,
+      "text": "Two days after coming into existence, the Irish Free State executes four leaders of the Irish Republican Army:  Dick Barrett, Joe McKelvey, Liam Mellows and Rory O'Connor."
+    },
+    "spotlight": {
+      "persona": "Archie",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Porter"
+    }
+  }
+}
