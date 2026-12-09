@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-09",
+  "display_date": "Wednesday, December 9, 2026",
+  "generated_at": "2026-12-09T11:54:11+00:00",
+  "sections": {
+    "word": {
+      "word": "orotund",
+      "part_of_speech": "adjective",
+      "definition": "Orotund is a formal word used to describe something—usually a voice—marked by fullness, strength, and clarity of sound.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/orotund-2026-12-09"
+    },
+    "sports_fact": {
+      "text": "In 2024, Shohei Ohtani became the first player in MLB history with 50 home runs and 50 stolen bases in a season — he finished with 54 and 59.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Avalanche",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-09T01:00:00+00:00",
+            "team_score": "5",
+            "opp_score": "2",
+            "won": true,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Mammoth",
+            "is_home": false,
+            "venue": "Delta Center",
+            "datetime_utc": "2026-12-11T02:00:00+00:00",
+            "label": "Tomorrow 8:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "Vancouver",
+            "is_home": false,
+            "venue": "BC Place",
+            "datetime_utc": "2026-12-13T02:00:00+00:00",
+            "label": "Sat 12/12, 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Tech Stocks Under Pressure Again Ahead of Fed Decision",
+      "summary": "Quarter-point rate hike widely expected; focus will be on 2027 expectations",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Superman punched out Hitler. So did Captain America. That's one of the things they're there for.",
+      "author": "Frank Miller"
+    },
+    "history": {
+      "year": 1432,
+      "text": "The first battle between the forces of Švitrigaila and Sigismund Kęstutaitis is fought near the town of Ashmyany, launching the most active phase of the Lithuanian Civil War."
+    },
+    "spotlight": {
+      "persona": "Archie",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
