@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-11",
+  "display_date": "Friday, December 11, 2026",
+  "generated_at": "2026-12-11T11:54:14+00:00",
+  "sections": {
+    "word": {
+      "word": "sophistry",
+      "part_of_speech": "noun",
+      "definition": "Sophistry is a formal word that refers to the use of reasoning or arguments that sound correct but are actually false.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/sophistry-2026-12-11"
+    },
+    "sports_fact": {
+      "text": "Michael Jordan hit .202 in Double-A Birmingham during his 1994 baseball detour — and baseball people respected that it wasn't worse, given he hadn't played since high school.",
+      "sport": "baseball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Mammoth",
+            "is_home": false,
+            "venue": "Delta Center",
+            "datetime_utc": "2026-12-11T02:00:00+00:00",
+            "team_score": "1",
+            "opp_score": "3",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Stars",
+            "is_home": false,
+            "venue": "American Airlines Center",
+            "datetime_utc": "2026-12-13T01:00:00+00:00",
+            "label": "Tomorrow 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "Vancouver",
+            "is_home": false,
+            "venue": "BC Place",
+            "datetime_utc": "2026-12-13T02:00:00+00:00",
+            "label": "Tomorrow 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market News Today: Broad Selloff Reverberates Around the World",
+      "summary": "U.S. stocks set to stabilize",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Bye bye Miss American Pie Drove my chevy to the levy But the levy was dry And good old boys were drinking whiskey and rye Singing This will be the day that I die This will be the day that I die.",
+      "author": "Don McLean"
+    },
+    "history": {
+      "year": 1981,
+      "text": "Muhammed Ali flights his last professional boxing match."
+    },
+    "spotlight": {
+      "persona": "Archie",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Eli"
+    }
+  }
+}
