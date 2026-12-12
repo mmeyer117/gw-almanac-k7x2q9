@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "display_date": "Saturday, December 12, 2026",
+  "generated_at": "2026-12-12T11:54:13+00:00",
+  "sections": {
+    "word": {
+      "word": "labile",
+      "part_of_speech": "adjective",
+      "definition": "Someone or something described as labile is readily open or prone to change.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/labile-2026-12-12"
+    },
+    "sports_fact": {
+      "text": "Wilt Chamberlain averaged 50.4 points per game for the entire 1961-62 NBA season — and played all but 8 minutes of the year.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Stars",
+            "is_home": false,
+            "venue": "American Airlines Center",
+            "datetime_utc": "2026-12-13T01:00:00+00:00",
+            "label": "Today 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": null,
+          "next": {
+            "opponent": "Vancouver",
+            "is_home": false,
+            "venue": "BC Place",
+            "datetime_utc": "2026-12-13T02:00:00+00:00",
+            "label": "Today 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market News, Dec. 11, 2026: Nasdaq Rises, but Stocks Finish Lower for the Week",
+      "summary": "Oil slumps on weak demand",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "The overarching goal of the government brought to a vote today is to change the direction in which the country is hurtling, to calm the waters, to begin the work of mending the rifts, to restore statesmanship, and to lead Israel to a safe harbor toward its centennial year of independence. Our goal is to ensure Israel’s existence as a Jewish, democratic, equal, liberal, and strong state — a state in which solidarity and mutual responsibility are held high; in which everyone takes an active part in the Israeli success story. A state in which the commandment \"Love your neighbor as yourself\" returns to center stage, and the verse \"He who walks blamelessly, does what is right, and speaks truth in his heart\" serves as a compass for the leadership and for society as a whole. Because that is the role of leadership: to tell the truth, to chart a course, and to give hope.",
+      "author": "Gadi Eisenkot"
+    },
+    "history": {
+      "year": 1787,
+      "text": "Pennsylvania becomes the second state to ratify the US Constitution."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
