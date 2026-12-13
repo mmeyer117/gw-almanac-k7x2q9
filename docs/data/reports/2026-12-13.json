@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-13",
+  "display_date": "Sunday, December 13, 2026",
+  "generated_at": "2026-12-13T11:54:24+00:00",
+  "sections": {
+    "word": {
+      "word": "juncture",
+      "part_of_speech": "noun",
+      "definition": "Juncture refers to an important point in a process or activity, or to a junction, that is, a place where things join.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/juncture-2026-12-13"
+    },
+    "sports_fact": {
+      "text": "The 1980 NBA Finals MVP went to Magic Johnson — a rookie who started at center in Game 6 because Kareem was injured. He scored 42 points and grabbed 15 rebounds.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Stars",
+            "is_home": false,
+            "venue": "American Airlines Center",
+            "datetime_utc": "2026-12-13T01:00:00+00:00",
+            "team_score": "4",
+            "opp_score": "8",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Lightning",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-14T01:00:00+00:00",
+            "label": "Today 7:00 PM CT"
+          }
+        },
+        {
+          "team": "City SC",
+          "emoji": "⚽",
+          "yesterday": {
+            "opponent": "Vancouver",
+            "is_home": false,
+            "venue": "BC Place",
+            "datetime_utc": "2026-12-13T02:00:00+00:00",
+            "team_score": "0",
+            "opp_score": "2",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": null
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market News, Dec. 11, 2026: Nasdaq Rises, but Stocks Finish Lower for the Week",
+      "summary": "Oil slumps on weak demand",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Conflict situations are driven by concepts of victory, power, and elimination of inherited culture, and not by the underlying values of civilization. There are many interpretations of Islam within the wider Islamic community, but generally we are instructed to leave the world a better place than it was when we came into it.",
+      "author": "Aga Khan IV"
+    },
+    "history": {
+      "year": 1960,
+      "text": "While Emperor Haile Selassie of Ethiopia visits Brazil, his Imperial Bodyguard seizes the capital and proclaims him deposed and his son, Crown Prince Asfa Wossen, Emperor."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Porter"
+    }
+  }
+}
