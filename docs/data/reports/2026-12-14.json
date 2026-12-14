@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-14",
+  "display_date": "Monday, December 14, 2026",
+  "generated_at": "2026-12-14T12:00:14+00:00",
+  "sections": {
+    "word": {
+      "word": "nary a",
+      "part_of_speech": "",
+      "definition": "Merriam-Webster's Word of the Day for December 14, 2026 is: nary a • \\NAIR-ee uh\\  • phrase The phrase nary a means “not a single.”",
+      "url": "https://www.merriam-webster.com/word-of-the-day/nary-a-2026-12-14"
+    },
+    "sports_fact": {
+      "text": "Bill Russell won 11 championships in 13 seasons. No player in any major American sport has more rings than Russell has fingers.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Lightning",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-14T01:00:00+00:00",
+            "team_score": "2",
+            "opp_score": "7",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Jets",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-16T01:00:00+00:00",
+            "label": "Tomorrow 7:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Fragile Rebound Set to Extend",
+      "summary": "Stock futures tick up as week gets off to quiet start",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "I have heard the big music and I'll never be the same something so pure just called my name.",
+      "author": "Mike Scott (Scottish musician)"
+    },
+    "history": {
+      "year": 1918,
+      "text": "Giacomo Puccini's comic opera Gianni Schicchi premieres at the Metropolitan Opera in New York City."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": true
+    },
+    "song": {
+      "persona": "Max"
+    }
+  }
+}
