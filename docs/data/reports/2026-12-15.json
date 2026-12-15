@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-15",
+  "display_date": "Tuesday, December 15, 2026",
+  "generated_at": "2026-12-15T10:07:17+00:00",
+  "sections": {
+    "word": {
+      "word": "quixotic",
+      "part_of_speech": "adjective",
+      "definition": "Quixotic describes people and ideas that are foolishly impractical, especially as they pursue or relate to the pursuit of ideals.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/quixotic-2026-12-15"
+    },
+    "sports_fact": {
+      "text": "UCLA won 10 national titles in 12 years under John Wooden, including an 88-game winning streak that lasted nearly three full seasons.",
+      "sport": "college basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Jets",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-16T01:00:00+00:00",
+            "label": "Today 7:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Oracle Earnings Give Stock Futures a Lift",
+      "summary": "Results reassured on AI compute demand from Big Tech",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "As we live our truths, we will communicate across all barriers, speaking for the sources of peace. Peace that is not lack of war, but fierce and positive. We hear the saints saying: Our brother the world. We hear the revolutionary: Dare we win? All the poems of our lives are not yet made. We hear them crying to us, the wounds, the young and the unborn — we will define that peace, we will live to fight its birth, to build these meanings, to sing these songs. Until the peace makes its people, its forests, and its living cities; in that burning central life, and wherever we live, there is the place for poetry. And then we will create another peace.",
+      "author": "Muriel Rukeyser"
+    },
+    "history": {
+      "year": 1989,
+      "text": "Second Optional Protocol to the International Covenant on Civil and Political Rights relating the abolition of capital punishment is adopted."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Porter"
+    }
+  }
+}
