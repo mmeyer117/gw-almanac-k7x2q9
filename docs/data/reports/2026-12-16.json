@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-16",
+  "display_date": "Wednesday, December 16, 2026",
+  "generated_at": "2026-12-16T12:00:13+00:00",
+  "sections": {
+    "word": {
+      "word": "frisson",
+      "part_of_speech": "noun",
+      "definition": "Frisson refers to a sudden strong feeling or emotion.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/frisson-2026-12-16"
+    },
+    "sports_fact": {
+      "text": "The NBA's 24-second shot clock was invented in 1954 by Syracuse owner Danny Biasone, who did the math on a napkin: 48 minutes ÷ 120 expected shots = 24 seconds. It saved the league.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Jets",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-16T01:00:00+00:00",
+            "team_score": "1",
+            "opp_score": "2",
+            "won": false,
+            "draw": false,
+            "overtime": "SO"
+          },
+          "next": {
+            "opponent": "Bruins",
+            "is_home": false,
+            "venue": "TD Garden",
+            "datetime_utc": "2026-12-18T00:00:00+00:00",
+            "label": "Tomorrow 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Stock Futures Point to Positive Open After Dow Selloff",
+      "summary": "S&amp;P 500, Dow and Nasdaq futures rise, partially reversing losses from the past two days.",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "An unfortunate thing about this world is that the good habits are much easier to give up than the bad ones.",
+      "author": "William Somerset Maugham"
+    },
+    "history": {
+      "year": 1992,
+      "text": "Deportation of Hamas members: Israeli authorities began deporting hundreds of Palestinians suspected to be members of Hamas across the Lebanese border."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
