@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-17",
+  "display_date": "Thursday, December 17, 2026",
+  "generated_at": "2026-12-17T12:00:18+00:00",
+  "sections": {
+    "word": {
+      "word": "telegenic",
+      "part_of_speech": "adjective",
+      "definition": "Someone or something described as telegenic is well-suited to the medium of television.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/telegenic-2026-12-17"
+    },
+    "sports_fact": {
+      "text": "The St. Louis Hawks won the 1958 NBA championship behind Bob Pettit's 50 points in the clinching game — still the city's only NBA title.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Bruins",
+            "is_home": false,
+            "venue": "TD Garden",
+            "datetime_utc": "2026-12-18T00:00:00+00:00",
+            "label": "Today 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Nasdaq Futures Jump on Tech Optimism",
+      "summary": "Dow, S&amp;P 500 and Nasdaq-100 futures rise after a flurry of chip deals restore some optimism in the tech sector",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Human rights are not only violated by terrorism, repression or assassination, but also by unfair economic structures that create huge inequalities.",
+      "author": "Pope Francis"
+    },
+    "history": {
+      "year": 1989,
+      "text": "The Simpsons premieres on television with the episode \"Simpsons Roasting on an Open Fire\"."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Porter"
+    }
+  }
+}
