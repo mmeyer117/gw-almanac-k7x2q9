@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-18",
+  "display_date": "Friday, December 18, 2026",
+  "generated_at": "2026-12-18T12:00:21+00:00",
+  "sections": {
+    "word": {
+      "word": "weasel word",
+      "part_of_speech": "noun",
+      "definition": "Weasel word is a disapproving term for a word that is used to avoid being clear or direct.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/weasel-word-2026-12-18"
+    },
+    "sports_fact": {
+      "text": "Basketball at the 1936 Olympics was played outdoors on dirt courts. The gold-medal game was played in driving rain, and the US beat Canada 19-8.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Bruins",
+            "is_home": false,
+            "venue": "TD Garden",
+            "datetime_utc": "2026-12-18T00:00:00+00:00",
+            "team_score": "5",
+            "opp_score": "3",
+            "won": true,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Capitals",
+            "is_home": false,
+            "venue": "Capital One Arena",
+            "datetime_utc": "2026-12-20T00:00:00+00:00",
+            "label": "Tomorrow 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Micron Guidance Disappoints, Denting Momentum Behind Stocks",
+      "summary": "Outlook revived worries AI boom may be peaking",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "God, mutant, or man, you will never be ready for what is to come.",
+      "author": "Doctor Doom"
+    },
+    "history": {
+      "year": 1622,
+      "text": "Portuguese forces score a military victory over the Kingdom of Kongo at the Battle of Mbumbi in present-day Angola."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
