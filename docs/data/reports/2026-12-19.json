@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-19",
+  "display_date": "Saturday, December 19, 2026",
+  "generated_at": "2026-12-19T12:00:20+00:00",
+  "sections": {
+    "word": {
+      "word": "contiguous",
+      "part_of_speech": "adjective",
+      "definition": "Contiguous is a formal word used to describe things that touch each other or are immediately next to each other in time or sequence.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/contiguous-2026-12-19"
+    },
+    "sports_fact": {
+      "text": "Muggsy Bogues played 14 NBA seasons at 5-foot-3 — and blocked 39 shots, including one on Patrick Ewing.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Capitals",
+            "is_home": false,
+            "venue": "Capital One Arena",
+            "datetime_utc": "2026-12-20T00:00:00+00:00",
+            "label": "Today 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market News, Dec. 18, 2026: Dow, S&P 500 Extend Gains",
+      "summary": "Nasdaq jumps nearly 2% despite Micron falling after cautious guidance",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Leave the old and dying America and use your creative energies to help form a new America, which would be de-militarized, more humanistic, where the police are less hostile and closer to the community, where the wealthy are not given unleashed power for the exploitation of the people. And, mostly because it's now a matter of life and death, reassert an ecological balance with the environment, which means the people in the oil companies and the car companies and the space industry and all the other industries will have to be brought into account, so that there will be a new definition of government which has to be closer to the people and less close to special interests which are far more harmful than any revolutionaries.",
+      "author": "Phil Ochs"
+    },
+    "history": {
+      "year": 1924,
+      "text": "The last Rolls-Royce Silver Ghost is sold in London, England."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Jonas"
+    }
+  }
+}
