@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "display_date": "Saturday, December 19, 2026",
-  "generated_at": "2026-12-19T12:00:20+00:00",
+  "generated_at": "2026-12-20T05:07:22+00:00",
   "sections": {
     "word": {
       "word": "contiguous",
@@ -20,11 +20,11 @@
           "emoji": "🏒",
           "yesterday": null,
           "next": {
-            "opponent": "Capitals",
+            "opponent": "Panthers",
             "is_home": false,
-            "venue": "Capital One Arena",
-            "datetime_utc": "2026-12-20T00:00:00+00:00",
-            "label": "Today 6:00 PM CT"
+            "venue": "Amerant Bank Arena",
+            "datetime_utc": "2026-12-22T00:00:00+00:00",
+            "label": "Mon 12/21, 6:00 PM CT"
           }
         }
       ]
