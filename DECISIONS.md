@@ -38,14 +38,17 @@ today's run.
 names in the source and only mapped personas at publish time — but free
 GitHub Pages requires a public repo, which would have exposed the names list,
 the group name, and `state.json` to anyone. Now: source, state, and all
-published JSON contain only personas (Charlie, Frankie, Sasha, Robin, Jordan,
-Riley — Set C, gender-ambiguous). Real names + the private chat header exist
-only in gitignored `config/private.local.json` (local) or the
-`PRIVATE_CONFIG_JSON` secret (Actions). The Telegram message gets real names;
-the repo never does. Pre-push history was also rebuilt so no commit ever
-contained them.
+published JSON contain only personas — arbitrary code names with no
+documented relationship to anyone real. Real display names + the private chat
+header exist only in gitignored `config/private.local.json` on the
+maintainer's machine, and in each reader's own browser storage if they fill
+in the site's "chat names" panel. Nothing in CI knows them: the workflow is
+given no private config and never prints report text, because Actions logs on
+a public repo are public.
 *To change persona names*: edit `config/personas.json` +
-`config/private.local.json` + the secret, then re-run the backfill.
+`config/private.local.json`, then run `scripts/resync_personas.py`.
+*Rule for these docs*: never describe how personas were chosen or how they
+relate to real names.
 
 ### 6. Date-seeded picks instead of OS randomness (deviation from handoff)
 The handoff specified OS-level randomness for Song of the Day. Date-seeded
@@ -84,14 +87,9 @@ on this day," which is what a calendar reader expects.
 
 ## Part 2 — Decision log (updated after user review, 2026-06-10)
 
-1. **Persona names — RESOLVED.** User wants male names keeping the real
-   initials (M, J, D, P, E, A). Chosen: **Porter, Archie, Jonas, Eli,
-   Dexter, Miles** — picked to avoid nickname-adjacency with the real names
-   (no Pete/Jack/Evan/Danny/Martin; "Paul" → Porter and "Miles" → Max were
-   swapped on user request). Remaining same-initial alternates if any feel
-   off: Preston/Patrick · August/Abel · Jasper/Jude · Emmett/Ezra ·
-   Duke/Drew · Murphy. Changing later = edit `config/personas.json` +
-   `config/private.local.json` + secret, run `scripts/resync_personas.py`.
+1. **Persona names — RESOLVED.** Six code names: Porter, Archie, Jonas,
+   Eli, Dexter, Max. Changing later = edit `config/personas.json` +
+   `config/private.local.json`, run `scripts/resync_personas.py`.
 2. **Site name — "The Gateway Almanac" accepted for now.** Alternatives on
    file (all unindexed either way): *Mound City Almanac* (STL's 19th-century
    nickname — obscure to outsiders), *Confluence Daily* (the rivers),
@@ -116,7 +114,9 @@ on this day," which is what a calendar reader expects.
    every day view producing the exact iMessage-formatted text. Real names:
    open "⚙ chat names" once on your phone, enter the mapping — it's stored
    only in that browser's localStorage, never transmitted or committed.
-   `delivery.py` stays dormant until/unless secrets are added.
+   `delivery.py` stays dormant. If Telegram is ever enabled, the private
+   config must reach the runner as a secret AND the run must keep `--quiet`
+   so the real-name text is sent but never logged.
 5. **Sports facts — provisionally approved.** Goals recorded: uniqueness,
    no repeats, interesting, sports-related. Rotation guarantees no
    consecutive-day repeats; each general fact recurs ~3–4×/year ~98 days

@@ -1,15 +1,18 @@
 /* Minimal service worker: cache-first shell, network-first data. */
-var VERSION = "ga-v3";
+var VERSION = "ga-v6";
 var SHELL = [
   "./",
   "index.html",
   "css/style.css",
+  "css/seasonal.css",
   "js/app.js",
   "js/flap.js",
   "js/share.js",
+  "js/seasonal.js",
   "vendor/chart.umd.min.js",
   "manifest.webmanifest",
-  "icons/icon.svg",
+  "icons/logo-dark.png",
+  "icons/favicon-32.png",
 ];
 
 self.addEventListener("install", function (e) {

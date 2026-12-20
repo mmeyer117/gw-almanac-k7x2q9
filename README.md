@@ -24,7 +24,7 @@ scripts/             backfill.py (historical days), repair_missing.py
 config/              personas.json (public) · private.local.json (gitignored)
 docs/                the static site — GitHub Pages serves this directory
 docs/data/reports/   one JSON per day (personas only, no private names)
-.github/workflows/   daily.yml — 8 AM Central, DST-safe, commits data + sends Telegram
+.github/workflows/   daily.yml — early-morning Central, DST-safe, commits the day's data
 state.json           weekly spotlight persistence (persona name only)
 ```
 
@@ -45,9 +45,11 @@ On macOS/Linux swap `venv\Scripts\` for `venv/bin/`.
 
 The repo, the committed state, and all published JSON contain **persona names
 only**. Real display names and the private chat header live exclusively in
-`config/private.local.json` (gitignored) locally, or the `PRIVATE_CONFIG_JSON`
-repository secret in Actions. Without either, everything still runs — output
-just uses personas. The site sets `noindex` and robots-disallows everything.
+`config/private.local.json` (gitignored) on the maintainer's machine. The
+workflow is given no private config and never prints report text, because
+Actions logs on a public repo are public. The site sets `noindex`, sends no
+referrer, and robots-disallows everything. Images are stripped of embedded
+metadata before they are committed.
 
 The site's **📋 Copy for chat** button produces the message-formatted text for
 any day; the optional "chat names" panel substitutes real display names from

@@ -1,0 +1,85 @@
+/* Seasonal dressing (see js/seasonal.js). Everything decorative is scoped
+   under html.holiday, which is only set during the season and only while
+   the reader hasn't switched it off. */
+
+.holiday .masthead { position: relative; }
+.holiday .masthead-inner { position: relative; z-index: 1; }
+
+/* snow falls inside the dark scoreboard only, behind the logo and tiles */
+.season-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* strand of bulbs hanging from the red rule under the masthead */
+.season-lights {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2px);
+  z-index: 5;
+  pointer-events: none;
+  overflow: visible;
+}
+.season-lights .wire {
+  fill: none;
+  stroke: #23402f;
+  stroke-width: 1.4;
+}
+.season-lights .socket { fill: #23402f; }
+.season-lights .glass {
+  fill: currentColor;
+  filter: drop-shadow(0 0 3.5px currentColor);
+}
+.season-lights .shine { fill: #fff; opacity: .5; }
+.season-lights .bulb {
+  animation-name: bulbGlow;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+/* mostly steady, with a slow dip now and then — an old strand, not a disco */
+@keyframes bulbGlow {
+  0%, 72%, 100% { opacity: 1; }
+  82% { opacity: .38; }
+}
+
+/* the one line of copy: sits under the hanging bulbs */
+.season-strip {
+  margin: 0;
+  padding: 36px 16px 0;
+  text-align: center;
+  font-family: var(--serif-body);
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+.holiday .view { padding-top: 12px; }
+
+/* on/off switch, shown all season even when decorations are off */
+.season-foot {
+  text-align: center;
+  padding: 0 16px 22px;
+}
+.season-toggle {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.season-toggle:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-lights .bulb { animation: none; }
+}

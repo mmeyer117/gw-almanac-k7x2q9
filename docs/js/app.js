@@ -26,6 +26,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  /** Links come from outside feeds: only ever render plain https ones. */
+  function safeUrl(u) {
+    return typeof u === "string" && u.indexOf("https://") === 0 ? u : "";
+  }
+
   function fetchJSON(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(url + " -> " + r.status);
@@ -168,7 +173,7 @@
           '<div class="word-head"><span class="word-word">' + esc(s.word.word) + "</span>" +
           (s.word.part_of_speech ? '<span class="word-pos">' + esc(s.word.part_of_speech) + "</span>" : "") +
           "</div><p class='word-def'>" + esc(s.word.definition) + "</p>" +
-          (s.word.url ? '<p class="src-note"><a href="' + esc(s.word.url) + '" target="_blank" rel="noopener">Merriam-Webster ↗</a></p>' : ""));
+          (safeUrl(s.word.url) ? '<p class="src-note"><a href="' + esc(s.word.url) + '" target="_blank" rel="noopener noreferrer">Merriam-Webster ↗</a></p>' : ""));
       }
 
       if (s.sports_fact) {
@@ -459,7 +464,7 @@
 
       html += card("Words Collected", "📖",
         '<div class="word-wall">' + s.words.map(function (w) {
-          return '<a href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(w.word.toLowerCase()) + "</a>";
+          return '<a href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">' + esc(w.word.toLowerCase()) + "</a>";
         }).join("") + "</div>");
 
       html += card("Time Machine", "📜",
@@ -552,7 +557,7 @@
         var monday = new Date(d); monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
         spotByWeek[monday.toISOString().slice(0, 10)] = s.spotlight.persona;
       }
-      if (s.word) words.push({ word: s.word.word, url: s.word.url || "#" });
+      if (s.word) words.push({ word: s.word.word, url: safeUrl(s.word.url) || "#" });
       if (s.history && s.history.year != null) {
         var y = +s.history.year;
         var label = y < 1500 ? "pre-1500" : (Math.floor(y / 100) * 100) + "s";

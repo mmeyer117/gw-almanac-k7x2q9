@@ -30,35 +30,26 @@ Repo → Settings → Pages → "Deploy from a branch" → branch `main`,
 folder `/docs` → Save. The site appears at
 `https://<username>.github.io/<repo>/` within a couple of minutes.
 
-## 3. Secrets (repo → Settings → Secrets and variables → Actions)
+## 3. Secrets: none needed
 
-| Secret | Value |
-|---|---|
-| `PRIVATE_CONFIG_JSON` | the entire contents of `config/private.local.json`, as one JSON string |
-| `TELEGRAM_BOT_TOKEN` | from step 4 |
-| `TELEGRAM_CHAT_ID` | from step 4 |
+The workflow needs no secrets. It only ever knows persona names, and it runs
+with `--quiet` so the report text never lands in the (public) Actions log.
+Real display names are applied in the reader's own browser by the site's
+"chat names" panel.
 
-Without the Telegram secrets the workflow still runs and publishes the site —
-it just skips delivery. Without `PRIVATE_CONFIG_JSON` the Telegram text would
-use persona names.
+## 4. Telegram (optional, currently off)
 
-## 4. Telegram bot (5 minutes)
-
-1. In Telegram, message **@BotFather** → `/newbot` → pick a name and a
-   username. BotFather replies with the **bot token** → secret
-   `TELEGRAM_BOT_TOKEN`.
-2. Message your new bot once (anything) so it can reply to you.
-3. Get your chat id: open
-   `https://api.telegram.org/bot<TOKEN>/getUpdates`
-   in a browser and read `"chat":{"id":123456789,...}` → secret
-   `TELEGRAM_CHAT_ID`.
-4. Each morning the bot sends you the report → long-press → copy → paste
-   into iMessage.
+`src/delivery.py` can send the text to a Telegram bot, but the workflow does
+not use it. To turn it on you would add `TELEGRAM_BOT_TOKEN`,
+`TELEGRAM_CHAT_ID` and the private config as repository secrets, pass them
+to the "Generate today's report" step as environment variables, and drop
+`--no-telegram` — while **keeping `--quiet`**, so the real-name text is sent
+but never printed to the public log.
 
 ## 5. First run
 
 Repo → Actions → "Daily report" → **Run workflow** (manual runs bypass the
-8 AM gate). Confirm: Telegram message arrives, a new commit lands with
+time gate). Confirm: a new commit lands with
 `docs/data/reports/<today>.json`, and the site shows today.
 
 From then on it publishes early morning daily: four cron attempts an hour
@@ -78,4 +69,12 @@ python -m http.server 4173 --directory docs       # local site preview
 ```
 
 `messages\today.txt` (real names) is gitignored; copy from there if you ran
-locally instead of waiting for Telegram.
+locally, or use the site's Copy for chat button.
+
+## 7. Adding or replacing images
+
+Put source art in `assets/brand/` and run
+`venv\Scripts\python scripts\make_brand_assets.py`. It strips every embedded
+metadata block (EXIF, XMP, content credentials) from the sources before
+anything is committed, and the icons it writes carry no metadata at all.
+Never commit an image that hasn't been through it.

@@ -1,5 +1,30 @@
 # Changelog
 
+## v2.7 — 2026-12-19
+
+- **New logo and favicon.** Header shows the logo (recolored for the dark
+  masthead) at the left of the split-flap date; favicon and home-screen
+  icons use the arch-and-note mark. Built by
+  `scripts/make_brand_assets.py` from `assets/brand/`.
+- **Holiday dressing** (`docs/js/seasonal.js`, `docs/css/seasonal.css`):
+  Dec 1 through Jan 1 by the reader's clock, snow falls inside the dark
+  masthead, a strand of retro bulbs hangs under it, and one line counts
+  down to Christmas, then the new year. Respects reduced-motion; an
+  on/off switch at the bottom of every page is remembered per device;
+  `?holiday=1` previews it out of season. Outside the window it does
+  nothing.
+- **Privacy hardening after a full review**:
+  - Images: the build script now strips every embedded metadata block
+    (EXIF, XMP, content credentials) from source art before it can be
+    committed; generated icons carry none.
+  - CI: the workflow no longer receives any private config and runs with
+    `--quiet`, so report text is never written to the public Actions log
+    (`main.py` also forces quiet whenever it detects it is running in CI).
+  - Site sends no referrer to outside services or links.
+  - Docs trimmed so they describe the persona roster only as arbitrary
+    code names.
+- Service worker -> ga-v6.
+
 ## v2.6 — 2026-11-17
 
 - **Playoff games**: ESPN team schedules omit the postseason (City SC's
@@ -46,18 +71,14 @@
 
 ## v2.2 — 2026-06-11
 
-- Personas: "Miles" → **Max** (user request; earlier "Paul" → Porter).
-  Reports/state/index resynced; real-person assignments unchanged
-  (seed-stable).
+- Persona roster updated; reports/state/index resynced.
 - Schedule moved **9:00 → 8:00 AM Central** (crons now 13:00/14:00 UTC,
   guard hour 08) so the report is ready before anyone wants to share it.
 
 ## v2.1 — 2026-06-10 (decision round)
 
-- **Personas renamed** per user: male names keeping real initials —
-  Paul, Archie, Jonas, Eli, Dexter, Miles. All 30 published reports and
-  state.json resynced via new `scripts/resync_personas.py` (pure-local,
-  no API calls; picks are seed-stable so real-person assignments held).
+- **Persona roster replaced.** All 30 published reports and state.json
+  resynced via new `scripts/resync_personas.py` (pure-local, no API calls).
 - **📋 Copy for chat** button on every day view (`docs/js/share.js`):
   rebuilds the exact iMessage-formatted text from the day's JSON in the
   browser. Optional "⚙ chat names" panel maps personas to real display

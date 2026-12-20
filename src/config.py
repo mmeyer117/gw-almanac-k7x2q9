@@ -4,9 +4,11 @@ Privacy model:
 - The repo, committed state.json, and all published site JSON contain ONLY
   persona names and the public site name. No real names, no group name.
 - Real names and the private chat header come from, in priority order:
-    1. env var PRIVATE_CONFIG_JSON   (GitHub Actions secret, same JSON shape)
+    1. env var PRIVATE_CONFIG_JSON   (same JSON shape; not set in CI)
     2. config/private.local.json     (gitignored, local machine only)
 - If neither is present, everything still works — output just uses personas.
+  That is the normal state in CI: Actions logs are public, so the runner is
+  deliberately given no private config and never prints the rendered text.
 """
 import json
 import os

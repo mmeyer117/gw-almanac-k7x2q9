@@ -4,6 +4,7 @@
     python src/main.py --date 2026-06-01   regenerate a specific day (archived sources)
     python src/main.py --no-publish        print only, write nothing
     python src/main.py --no-telegram       skip delivery even if configured
+    python src/main.py --quiet             don't print the report text (forced in CI)
 """
 import argparse
 import os
@@ -29,7 +30,13 @@ def main():
     parser.add_argument("--date", help="YYYY-MM-DD (default: today in CT)")
     parser.add_argument("--no-publish", action="store_true", help="don't write JSON/index")
     parser.add_argument("--no-telegram", action="store_true", help="don't send to Telegram")
+    parser.add_argument("--quiet", action="store_true",
+                        help="don't print the report text (always on in CI)")
     args = parser.parse_args()
+
+    # Actions logs on a public repo are public: the rendered text can carry
+    # private display names, so it must never be printed there.
+    quiet = args.quiet or os.environ.get("GITHUB_ACTIONS") == "true"
 
     today_ct = now_ct().date()
     report_date = date.fromisoformat(args.date) if args.date else today_ct
@@ -40,7 +47,10 @@ def main():
     private = config.load_private()
     text = report_mod.render_text(rep, config.get_header(private), config.get_name_map(private))
 
-    print(text)
+    if quiet:
+        print(f"report built for {rep['date']} ({len(text)} chars; text not printed)")
+    else:
+        print(text)
     warning = report_mod.length_warning(text)
     if warning:
         print(warning, file=sys.stderr)
