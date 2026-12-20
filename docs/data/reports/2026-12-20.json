@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-20",
+  "display_date": "Sunday, December 20, 2026",
+  "generated_at": "2026-12-20T12:00:37+00:00",
+  "sections": {
+    "word": {
+      "word": "repartee",
+      "part_of_speech": "noun",
+      "definition": "Repartee can refer to either a conversation in which clever statements and replies are made quickly or a single quick and witty reply.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/repartee-2026-12-20"
+    },
+    "sports_fact": {
+      "text": "Klay Thompson once scored 37 points in a single quarter — a perfect 13-for-13 from the field. The other team scored 24 that quarter.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Capitals",
+            "is_home": false,
+            "venue": "Capital One Arena",
+            "datetime_utc": "2026-12-20T00:00:00+00:00",
+            "team_score": "5",
+            "opp_score": "2",
+            "won": true,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Panthers",
+            "is_home": false,
+            "venue": "Amerant Bank Arena",
+            "datetime_utc": "2026-12-22T00:00:00+00:00",
+            "label": "Tomorrow 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market News, Dec. 18, 2026: Dow, S&P 500 Extend Gains",
+      "summary": "Nasdaq jumps nearly 2% despite Micron falling after cautious guidance",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Fortune, now see, now proudly Pluck off thy veil, and view thy triumph; look, Look what thou hast brought this land to!",
+      "author": "John Fletcher"
+    },
+    "history": {
+      "year": 1946,
+      "text": "It's a Wonderful Life premieres at the Globe Theatre in New York to mixed reviews."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Eli"
+    }
+  }
+}
