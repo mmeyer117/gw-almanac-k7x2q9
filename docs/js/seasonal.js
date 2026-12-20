@@ -107,30 +107,47 @@
 
   /* ---------- snow ---------- */
 
+  var snowW = 0, snowH = 0;
+
+  function newFlake(w, h) {
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.7 + Math.random() * 1.7,
+      vy: 7 + Math.random() * 15,
+      sway: 4 + Math.random() * 10,
+      phase: Math.random() * Math.PI * 2,
+      a: 0.3 + Math.random() * 0.55,
+    };
+  }
+
+  /** Match the canvas to the masthead. Returns false when nothing changed
+      (phones fire resize constantly as the address bar shows and hides). */
   function sizeCanvas() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = masthead.clientWidth, h = masthead.clientHeight;
+    if (w === snowW && h === snowH) return false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Resizing a canvas wipes its drawing state, so paint() sets the
+    // color itself on every frame rather than relying on it surviving.
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var want = Math.max(18, Math.min(70, Math.round(w * h / 1500)));
-    flakes = [];
-    for (var i = 0; i < want; i++) {
-      flakes.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 0.7 + Math.random() * 1.7,
-        vy: 7 + Math.random() * 15,
-        sway: 4 + Math.random() * 10,
-        phase: Math.random() * Math.PI * 2,
-        a: 0.3 + Math.random() * 0.55,
-      });
+    // keep the flakes already falling; just fit them to the new area
+    for (var i = 0; i < flakes.length; i++) {
+      if (snowW) flakes[i].x = flakes[i].x / snowW * w;
+      if (flakes[i].y > h) flakes[i].y = Math.random() * h;
     }
+    var want = Math.max(18, Math.min(70, Math.round(w * h / 1500)));
+    while (flakes.length < want) flakes.push(newFlake(w, h));
+    flakes.length = want;
+    snowW = w; snowH = h;
+    return true;
   }
 
   function paint(dt) {
-    var w = masthead.clientWidth, h = masthead.clientHeight;
+    var w = snowW, h = snowH;
     ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#fff";
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y += f.vy * dt;
@@ -141,6 +158,7 @@
       ctx.arc(f.x + Math.sin(f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
   }
 
   function startSnow() {
@@ -162,15 +180,21 @@
   /* ---------- build / teardown ---------- */
 
   var lightsSvg = null;
+  var lightsW = 0;
+  var observer = null;
 
+  // Fires for window resizes AND when the masthead itself changes height
+  // (the day arrows are hidden on the Archive and Stats pages).
   function onResize() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       if (!lightsSvg) return;
-      drawLights(lightsSvg);
-      sizeCanvas();
-      if (reducedMotion) paint(0);
-    }, 150);
+      if (masthead.clientWidth !== lightsW) {
+        lightsW = masthead.clientWidth;
+        drawLights(lightsSvg);
+      }
+      if (sizeCanvas() && reducedMotion) paint(0);
+    }, 120);
   }
   function onVisibility() {
     if (!canvas || reducedMotion) return;
@@ -186,12 +210,13 @@
     canvas.setAttribute("aria-hidden", "true");
     masthead.insertBefore(canvas, masthead.firstChild);
     ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff";
+    snowW = snowH = 0;
+    flakes = [];
     sizeCanvas();
-    ctx.fillStyle = "#fff";
 
     lightsSvg = el("svg", { class: "season-lights", height: 40, "aria-hidden": "true" });
     masthead.appendChild(lightsSvg);
+    lightsW = masthead.clientWidth;
     drawLights(lightsSvg);
 
     var strip = document.createElement("p");
@@ -202,11 +227,17 @@
     parts = [canvas, lightsSvg, strip];
     startSnow();
     window.addEventListener("resize", onResize);
+    if (window.ResizeObserver) {
+      observer = new ResizeObserver(onResize);
+      observer.observe(masthead);
+    }
     document.addEventListener("visibilitychange", onVisibility);
   }
 
   function teardown() {
     stopSnow();
+    clearTimeout(resizeTimer);
+    if (observer) { observer.disconnect(); observer = null; }
     window.removeEventListener("resize", onResize);
     document.removeEventListener("visibilitychange", onVisibility);
     parts.forEach(function (p) { if (p.parentNode) p.parentNode.removeChild(p); });

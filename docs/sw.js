@@ -1,5 +1,5 @@
 /* Minimal service worker: cache-first shell, network-first data. */
-var VERSION = "ga-v6";
+var VERSION = "ga-v7";
 var SHELL = [
   "./",
   "index.html",
