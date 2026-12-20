@@ -1,5 +1,29 @@
 # Changelog
 
+## v2.8 — 2026-12-19
+
+- **Year-round masthead themes** (replaces the December-only dressing in
+  `docs/js/seasonal.js`). The calendar picks one, using the same calendar
+  as the sister dashboard: Christmas (Dec 1–26), New Year (Dec 31–Jan 1),
+  Valentine's (Feb 11–14), St. Patrick's (Mar 14–17), Fourth of July
+  (Jul 1–4), Halloween (Oct 18–31), Thanksgiving (the week before through
+  the day after), otherwise the season. Each has something drifting inside
+  the dark masthead only (snow, hearts, clover, petals, fireflies,
+  fireworks, leaves, bats); holidays also get a trim under it (bulbs or
+  bunting) and a one-line greeting on the day.
+- **Any-time themes** by choice: Deep space, Rainy city, Fireside, Under
+  the sea.
+- **Game day**: when today's report shows a St. Louis team playing today,
+  pennants in that team's colors hang under the masthead (holiday trim
+  takes precedence). The morning after a win, one short burst of
+  team-colored fireworks on the first visit.
+- **Theme and Motion pickers** at the bottom of every page (Follow the
+  calendar / any theme / Plain; Off / Calm / Normal / Lively), remembered
+  per device. `?theme=<name>` previews a theme. Reduced-motion devices
+  get a still picture.
+- Fix: snow vanished after any resize (canvas state reset). Service
+  worker -> ga-v8.
+
 ## v2.7 — 2026-12-19
 
 - **New logo and favicon.** Header shows the logo (recolored for the dark

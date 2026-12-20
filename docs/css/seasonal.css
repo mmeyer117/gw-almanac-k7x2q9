@@ -1,11 +1,19 @@
-/* Seasonal dressing (see js/seasonal.js). Everything decorative is scoped
-   under html.holiday, which is only set during the season and only while
-   the reader hasn't switched it off. */
+/* Masthead scenery (see js/seasonal.js). Decorative rules are scoped under
+   html.seasonal, which is only set while a theme is being worn. */
 
-.holiday .masthead { position: relative; }
-.holiday .masthead-inner { position: relative; z-index: 1; }
+.seasonal .masthead { position: relative; }
+.seasonal .masthead-inner { position: relative; z-index: 1; }
 
-/* snow falls inside the dark scoreboard only, behind the logo and tiles */
+/* a faint wash of the theme's color rising from the bottom of the scoreboard */
+.season-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 118%, var(--glow), transparent 72%);
+}
+
+/* whatever drifts: drawn inside the dark scoreboard only, behind logo and tiles */
 .season-snow {
   position: absolute;
   inset: 0;
@@ -15,7 +23,7 @@
   pointer-events: none;
 }
 
-/* strand of bulbs hanging from the red rule under the masthead */
+/* strand hanging from the red rule under the masthead: bulbs or bunting */
 .season-lights {
   position: absolute;
   left: 0;
@@ -46,40 +54,71 @@
   82% { opacity: .38; }
 }
 
-/* the one line of copy: sits under the hanging bulbs */
+.season-lights .pennant path {
+  stroke: rgba(34, 29, 24, .28);
+  stroke-width: .6;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation-name: pennantSway;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+}
+@keyframes pennantSway {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+/* the one line of copy, and the room a strand needs to hang in */
 .season-strip {
   margin: 0;
-  padding: 36px 16px 0;
+  padding: 14px 16px 0;
   text-align: center;
   font-family: var(--serif-body);
   font-style: italic;
   font-size: 15.5px;
   color: var(--ink-soft);
 }
-.holiday .view { padding-top: 12px; }
+.season-strip.under-strand { padding-top: 36px; }
+.season-strip.empty { padding-top: 0; height: 22px; }
+.season-strip + .view { padding-top: 12px; }
 
-/* on/off switch, shown all season even when decorations are off */
+/* theme and motion pickers, at the bottom of every page */
 .season-foot {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
   padding: 0 16px 22px;
 }
-.season-toggle {
+.season-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--ink-soft);
-  background: none;
-  border: none;
-  padding: 8px 10px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
 }
-.season-toggle:focus-visible {
+.season-pick select {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  max-width: 220px;
+}
+.season-pick select:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
+/* Motion set to Off, or the device asked for less motion: trim holds still */
+.season-still .season-lights .bulb,
+.season-still .season-lights .pennant path { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .season-lights .bulb { animation: none; }
+  .season-lights .bulb,
+  .season-lights .pennant path { animation: none; }
 }
