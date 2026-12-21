@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-21",
+  "display_date": "Monday, December 21, 2026",
+  "generated_at": "2026-12-21T12:00:19+00:00",
+  "sections": {
+    "word": {
+      "word": "propitiate",
+      "part_of_speech": "verb",
+      "definition": "To propitiate someone (usually, though not always, a deity or higher power) is to gain or regain their favor or goodwill, or in other words, to appease them by doing or saying something desired.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/propitiate-2026-12-21"
+    },
+    "sports_fact": {
+      "text": "Scott Skiles dished 30 assists in a single NBA game in 1990 — a record no one has come within 5 of since.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Panthers",
+            "is_home": false,
+            "venue": "Amerant Bank Arena",
+            "datetime_utc": "2026-12-22T00:00:00+00:00",
+            "label": "Today 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Tech Stocks Look Poised to Extend Rally",
+      "summary": "AI-related stocks rebound, but concerns about future of the technology remain in the foreground",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "A civil sword (as woeful experience in all ages has proved) is so far from bringing or helping forward an opposite in religion to repentance that magistrates sin grievously against the work of God and blood of souls by such proceedings. Because as (commonly) the sufferings of false and antichristian teachers harden their followers, who being blind, by this means are occasioned to tumble into the ditch of hell after their blind leaders, with more inflamed zeal of lying confidence. So, secondly, violence and a sword of steel begets such an impression in the sufferers that certainly they conclude (as indeed that religion cannot be true which needs such instruments of violence to uphold it so) that persecutors are far from soft and gentle commiseration of the blindness of others …",
+      "author": "Roger Williams"
+    },
+    "history": {
+      "year": 1140,
+      "text": "After a siege of several weeks, the city of Weinsberg and its castle surrender to Conrad III of Germany."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": true
+    },
+    "song": {
+      "persona": "Jonas"
+    }
+  }
+}
