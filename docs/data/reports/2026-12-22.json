@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-22",
+  "display_date": "Tuesday, December 22, 2026",
+  "generated_at": "2026-12-22T12:00:22+00:00",
+  "sections": {
+    "word": {
+      "word": "harbinger",
+      "part_of_speech": "noun",
+      "definition": "A harbinger is something that foreshadows, or gives an early indication of, something that will happen in the future.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/harbinger-2026-12-22"
+    },
+    "sports_fact": {
+      "text": "When the ABA folded into the NBA in 1976, it brought the 3-point line, the dunk contest, and four franchises: the Spurs, Nuggets, Pacers, and Nets.",
+      "sport": "basketball"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Panthers",
+            "is_home": false,
+            "venue": "Amerant Bank Arena",
+            "datetime_utc": "2026-12-22T00:00:00+00:00",
+            "team_score": "7",
+            "opp_score": "5",
+            "won": true,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Lightning",
+            "is_home": false,
+            "venue": "Benchmark International Arena",
+            "datetime_utc": "2026-12-23T00:00:00+00:00",
+            "label": "Today 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today:  Chip Restrictions Send Tech Stocks Lower",
+      "summary": "Nvidia falls nearly 5% premarket; Nasdaq futures slide",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Any talented decadent can make unreality believable. To make reality convincing is another matter, a matter for only the greatest masters.",
+      "author": "Kenneth Rexroth"
+    },
+    "history": {
+      "year": 1216,
+      "text": "Pope Honorius III approves the Dominican Order through the papal bull of confirmation Religiosam vitam."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
