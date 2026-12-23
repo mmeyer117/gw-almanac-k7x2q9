@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-23",
+  "display_date": "Wednesday, December 23, 2026",
+  "generated_at": "2026-12-23T12:00:22+00:00",
+  "sections": {
+    "word": {
+      "word": "possum",
+      "part_of_speech": "noun",
+      "definition": "Both possum and opossum correctly refer to a common omnivorous largely nocturnal marsupial of North and Central America typically with a white face and grayish body.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/possum-2026-12-23"
+    },
+    "sports_fact": {
+      "text": "On December 23, 1972, Franco Harris caught a deflected pass off his shoetops and ran it in — the 'Immaculate Reception,' still the most debated play in NFL history.",
+      "sport": "football"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Lightning",
+            "is_home": false,
+            "venue": "Benchmark International Arena",
+            "datetime_utc": "2026-12-23T00:00:00+00:00",
+            "team_score": "2",
+            "opp_score": "1",
+            "won": true,
+            "draw": false,
+            "overtime": "SO"
+          },
+          "next": {
+            "opponent": "Rangers",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-27T22:00:00+00:00",
+            "label": "Sun 12/27, 4:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Stock Futures Muted After Trump Casts Uncertainty Over Chip Bill",
+      "summary": "Oil drops after president says no immediate Iran strikes planned; investors await Fed's preferred inflation gauge",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Dictators, perhaps because they know their own lies so well, have usually realized the power of history. Consequently, they have tried to rewrite, deny, or destroy the past.",
+      "author": "Margaret MacMillan"
+    },
+    "history": {
+      "year": 1955,
+      "text": "The first film adaptation of Väinö Linna's novel The Unknown Soldier, directed by Edvin Laine, premieres."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
