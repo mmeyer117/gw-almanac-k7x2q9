@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-24",
+  "display_date": "Thursday, December 24, 2026",
+  "generated_at": "2026-12-24T12:00:19+00:00",
+  "sections": {
+    "word": {
+      "word": "advent",
+      "part_of_speech": "noun",
+      "definition": "When uncapitalized, advent refers to the time when something begins or arrives, or the first appearance of something.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/advent-2026-12-24"
+    },
+    "sports_fact": {
+      "text": "The Stanley Cup is the oldest trophy awarded to a professional sports franchise in North America, dating back to 1893.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Rangers",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-27T22:00:00+00:00",
+            "label": "Sun 12/27, 4:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market News, Dec. 23, 2026: Stocks Tick Up After Trump Casts Uncertainty Over Chip Bill",
+      "summary": "PCE inflation comes in slightly higher than expected",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Always keep your ego in check and not be afraid to listen. Listening is a great art form.",
+      "author": "Clint Eastwood"
+    },
+    "history": {
+      "year": 1944,
+      "text": "World War II: The Belgian Troopship Leopoldville was torpedoed and sank with the loss of 763 soldiers and 56 crew."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Jonas"
+    }
+  }
+}
