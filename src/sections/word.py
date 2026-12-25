@@ -127,6 +127,12 @@ def _from_rss(d):
     return None
 
 
+def _why(e):
+    """'HTTPError 403' / 'ConnectTimeout' — enough to tell a block from an outage."""
+    status = getattr(getattr(e, "response", None), "status_code", None)
+    return f"{type(e).__name__} {status}" if status else type(e).__name__
+
+
 def get_data(d):
     """Returns {word, part_of_speech, definition, url} or None."""
     try:
@@ -135,11 +141,11 @@ def get_data(d):
             return data
         print("word: the per-date page gave nothing usable; trying RSS", file=sys.stderr)
     except Exception as e:
-        print(f"word: per-date page failed ({type(e).__name__}); trying RSS", file=sys.stderr)
+        print(f"word: per-date page failed ({_why(e)}); trying RSS", file=sys.stderr)
     try:
         return _from_rss(d)
     except Exception as e:
-        print(f"word: RSS failed too ({type(e).__name__})", file=sys.stderr)
+        print(f"word: RSS failed too ({_why(e)})", file=sys.stderr)
         return None
 
 
