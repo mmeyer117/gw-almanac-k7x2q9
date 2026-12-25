@@ -36,7 +36,7 @@ today's run.
 runs had been using RSS all along. RSS is now tried first; the page is the
 fallback for dates the feed no longer lists.
 
-### 5. Privacy model: personas in the repo, real names in a secret
+### 5. Privacy model: personas in the repo, real names on one machine
 **This is a deliberate upgrade over the handoff plan.** The handoff kept real
 names in the source and only mapped personas at publish time — but free
 GitHub Pages requires a public repo, which would have exposed the names list,
@@ -120,6 +120,9 @@ on this day," which is what a calendar reader expects.
    `delivery.py` stays dormant. If Telegram is ever enabled, the private
    config must reach the runner as a secret AND the run must keep `--quiet`
    so the real-name text is sent but never logged.
+   *Changed in v2.10:* the runner can no longer be given the private
+   config at all (the unused secret and the code that read it are gone);
+   a send with real names would run from the maintainer's machine.
 5. **Sports facts — provisionally approved.** Goals recorded: uniqueness,
    no repeats, interesting, sports-related. Rotation guarantees no
    consecutive-day repeats; each general fact recurs ~3–4×/year ~98 days

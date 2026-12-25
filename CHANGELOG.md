@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.10 — 2026-12-24
+
+Privacy follow-ups to the v2.9 review. No change to the report format or
+to how the page looks.
+
+- **Fonts are served by the site.** Fraunces, Source Serif 4 and JetBrains
+  Mono used to be fetched from Google Fonts, which told Google the address
+  of every reader. The same font files now live in `docs/fonts/` (Latin and
+  Latin-Extended cuts, with their licence in `OFL.txt`), and the page's
+  Content-Security-Policy allows this origin only. A character outside
+  those cuts (Greek, Cyrillic, Vietnamese) falls back to the device's own
+  serif; no published report contains one.
+- **No secrets.** The unused `PRIVATE_CONFIG_JSON` repository secret is
+  deleted, and `src/config.py` no longer reads that environment variable:
+  the private overlay comes from `config/private.local.json` or not at all.
+- Issues and Wiki are turned off on the repository (nothing used them, and
+  both are places where a stray comment would be public).
+- Service-worker cache `ga-v10`; the Latin font files are part of the
+  offline shell.
+
 ## v2.9 — 2026-12-24
 
 Fixes and hardening from a full code review. No change to the report format.

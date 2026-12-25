@@ -3,12 +3,12 @@
 Privacy model:
 - The repo, committed state.json, and all published site JSON contain ONLY
   persona names and the public site name. No real names, no group name.
-- Real names and the private chat header come from, in priority order:
-    1. env var PRIVATE_CONFIG_JSON   (same JSON shape; not set in CI)
-    2. config/private.local.json     (gitignored, local machine only)
-- If neither is present, everything still works — output just uses personas.
-  That is the normal state in CI: Actions logs are public, so the runner is
-  deliberately given no private config and never prints the rendered text.
+- Real names and the private chat header come from one place only:
+  config/private.local.json (gitignored, local machine only). There is no
+  environment variable or CI secret that can supply them.
+- If that file is absent, everything still works — output just uses personas.
+  That is the normal state in CI: Actions logs are public, so the runner has
+  no private config and never prints the rendered text.
 """
 import json
 import os
@@ -34,12 +34,6 @@ def load_personas():
 
 
 def load_private():
-    raw = os.environ.get("PRIVATE_CONFIG_JSON")
-    if raw:
-        try:
-            return json.loads(raw)
-        except json.JSONDecodeError:
-            pass
     if os.path.exists(PRIVATE_PATH):
         try:
             with open(PRIVATE_PATH, encoding="utf-8") as f:

@@ -40,11 +40,13 @@ Real display names are applied in the reader's own browser by the site's
 ## 4. Telegram (optional, currently off)
 
 `src/delivery.py` can send the text to a Telegram bot, but the workflow does
-not use it. To turn it on you would add `TELEGRAM_BOT_TOKEN`,
-`TELEGRAM_CHAT_ID` and the private config as repository secrets, pass them
-to the "Generate today's report" step as environment variables, and drop
-`--no-telegram` — while **keeping `--quiet`**, so the real-name text is sent
-but never printed to the public log.
+not use it. To turn it on you would add `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_CHAT_ID` as repository secrets, pass them to the "Generate
+today's report" step as environment variables, and drop `--no-telegram` —
+while **keeping `--quiet`**, so the text is never printed to the public
+log. A message sent from the workflow carries persona names: the private
+config is read from `config/private.local.json` only, so a send with real
+display names has to run from the maintainer's machine.
 
 ## 5. First run
 

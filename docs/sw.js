@@ -2,11 +2,12 @@
    Bump VERSION on every change to the site's own files. The data cache has
    its own name so a bump doesn't throw away the reports a phone has saved
    for offline reading. */
-var VERSION = "ga-v9";
+var VERSION = "ga-v10";
 var DATA = "ga-data-v1";
 var SHELL = [
   "./",
   "index.html",
+  "css/fonts.css",
   "css/style.css",
   "css/seasonal.css",
   "js/app.js",
@@ -17,6 +18,12 @@ var SHELL = [
   "manifest.webmanifest",
   "icons/logo-dark.png",
   "icons/favicon-32.png",
+  // the Latin cut of each typeface; the Latin-Extended files are kept the
+  // first time a page needs one
+  "fonts/fraunces-latin.woff2",
+  "fonts/source-serif-4-latin.woff2",
+  "fonts/source-serif-4-italic-latin.woff2",
+  "fonts/jetbrains-mono-latin.woff2",
 ];
 
 self.addEventListener("install", function (e) {

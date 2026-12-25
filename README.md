@@ -25,6 +25,7 @@ scripts/             backfill.py (historical days), repair_missing.py
 config/              personas.json (public) · private.local.json (gitignored)
 docs/                the static site — GitHub Pages serves this directory
 docs/data/reports/   one JSON per day (personas only, no private names)
+docs/fonts/          the three typefaces, served by the site (licence: OFL.txt)
 .github/workflows/   daily.yml — early-morning Central, DST-safe, commits the day's data
 requirements.in      what the pipeline imports
 requirements.txt     the same, locked to exact versions with file hashes
@@ -50,8 +51,13 @@ The repo, the committed state, and all published JSON contain **persona names
 only**. Real display names and the private chat header live exclusively in
 `config/private.local.json` (gitignored) on the maintainer's machine. The
 workflow is given no private config and never prints report text, because
-Actions logs on a public repo are public. Images are stripped of embedded
-metadata before they are committed.
+Actions logs on a public repo are public. The repository holds no secrets,
+and there is no way to hand real names to a runner. Images are stripped of
+embedded metadata before they are committed.
+
+A visit asks one host for files: the site's own. Scripts, styles, fonts and
+data are all served from it, so no other company is told that someone
+opened the page.
 
 What the site does and does not do about search engines: the page itself
 carries `noindex` and sends no referrer. That is all. `docs/robots.txt` has
@@ -70,8 +76,9 @@ names only.
 - Python packages are locked to exact versions with file hashes
   (`requirements.txt`, built from `requirements.in`); actions are pinned to
   commits. Dependabot proposes updates monthly.
-- The page allows only its own scripts (Content-Security-Policy in
-  `docs/index.html`), and every value from a data file is escaped.
+- The page may load files from its own origin and nowhere else: scripts,
+  styles, fonts, images and data (Content-Security-Policy in
+  `docs/index.html`). Every value from a data file is escaped.
 - Text from publicly editable sources (Wikiquote, Wikipedia) is dropped if
   it contains a link or is implausibly long.
 
