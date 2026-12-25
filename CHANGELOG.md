@@ -5,10 +5,14 @@
 Fixes and hardening from a full code review. No change to the report format.
 
 ### Fixes
-- **Word of the Day**: Merriam-Webster redesigned its page in September and
-  the parser had silently fallen back to RSS every day since. It reads the
-  new layout again (old layout kept as a second try), only accepts the page
-  for the date asked for, and says on stderr which source it used.
+- **Word of the Day**: every report since September had silently come from
+  the RSS fallback, for two reasons. Merriam-Webster redesigned its per-date
+  page (the parser now reads the new layout, keeps the old as a second try,
+  and only accepts the page for the date asked for), and that page answers
+  GitHub's runners with 403. The second is the site's decision and is not
+  worked around: the RSS feed is now the first source, the page is used for
+  dates the feed no longer lists (backfill and repair, from a home
+  connection), and a failing source is reported on stderr with its status.
 - **Arrow keys** no longer change the day while typing in the chat-names
   panel or using the Theme/Motion pickers (typed names were being lost).
 - **Spotlight**: regenerating a past day (`main.py --date`) rewound

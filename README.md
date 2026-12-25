@@ -8,7 +8,7 @@ No AI generates facts at runtime. Every section is API- or archive-backed:
 
 | Section | Source |
 |---|---|
-| 📖 Word of the Day | Merriam-Webster per-date archive pages (RSS fallback) |
+| 📖 Word of the Day | Merriam-Webster RSS feed (per-date archive page for older dates) |
 | 🏆 Sports Fact | Curated local JSON (135 reviewed entries, sport-tagged) |
 | 🦁 St. Louis Sports | ESPN public JSON APIs — in-season teams only, never fabricated details |
 | 📰 Market headline | WSJ/CNBC/MarketWatch RSS chain (Wayback Machine for backfill) |

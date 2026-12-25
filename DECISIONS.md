@@ -32,6 +32,9 @@ past date, which backfill requires.
 `merriam-webster.com/word-of-the-day/YYYY-MM-DD` works for today *and* any
 past date — one code path for live + backfill. RSS remains as fallback for
 today's run.
+*Reversed 2026-12-24*: that page answers GitHub's runners with 403, so live
+runs had been using RSS all along. RSS is now tried first; the page is the
+fallback for dates the feed no longer lists.
 
 ### 5. Privacy model: personas in the repo, real names in a secret
 **This is a deliberate upgrade over the handoff plan.** The handoff kept real

@@ -1,14 +1,19 @@
 """Word of the Day — Merriam-Webster.
 
-Primary source: the per-date archive page (works for today AND any past date):
-    https://www.merriam-webster.com/word-of-the-day/YYYY-MM-DD
-It redirects to .../word-of-the-day/<word>-YYYY-MM-DD.
-Fallback for recent dates: the WOTD RSS feed (10 most recent entries).
+First source: the WOTD RSS feed (the 10 most recent entries). It is the feed
+the publisher offers to programs, and the only source that answers GitHub's
+runners: the per-date page returns 403 there (seen 2026-12-24), so every
+report since Sept 2026 has in fact come from the feed. That refusal is the
+site's call and is not worked around.
 
-The page was redesigned in Sept 2026 and the old selectors silently stopped
-matching for months (every day fell through to RSS). The parser now reads
-the current layout first and the old one second, and get_data() says on
-stderr which source it used, so the next redesign is visible in the log.
+Second source, for dates the feed no longer lists (backfill, repair): the
+per-date archive page, which answers a home connection for any date:
+    https://www.merriam-webster.com/word-of-the-day/YYYY-MM-DD
+It redirects to .../word-of-the-day/<word>-YYYY-MM-DD. The page was
+redesigned in Sept 2026; the parser reads the current layout first and the
+old one second.
+
+When a source fails, get_data() says why on stderr (never silently).
 """
 import re
 import sys
@@ -136,16 +141,19 @@ def _why(e):
 def get_data(d):
     """Returns {word, part_of_speech, definition, url} or None."""
     try:
-        data = _from_archive_page(d)
+        data = _from_rss(d)
         if data:
             return data
-        print("word: the per-date page gave nothing usable; trying RSS", file=sys.stderr)
+        # not an error: the feed only lists the last 10 days
     except Exception as e:
-        print(f"word: per-date page failed ({_why(e)}); trying RSS", file=sys.stderr)
+        print(f"word: RSS failed ({_why(e)}); trying the per-date page", file=sys.stderr)
     try:
-        return _from_rss(d)
+        data = _from_archive_page(d)
+        if not data:
+            print("word: the per-date page gave nothing usable", file=sys.stderr)
+        return data
     except Exception as e:
-        print(f"word: RSS failed too ({_why(e)})", file=sys.stderr)
+        print(f"word: per-date page failed ({_why(e)})", file=sys.stderr)
         return None
 
 
