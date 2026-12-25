@@ -6,13 +6,18 @@ near-daily — so even backdated reports carry the real headline of that day.
 A snapshot is only accepted if it was captured on the report date or the day
 before (a morning report naturally reflects the prior evening's news); days
 with no acceptable snapshot just omit the section.
+
+Feeds are fetched through net.get (timeout, one retry) and only then handed
+to feedparser: feedparser's own URL fetching has no timeout at all, and one
+stalled feed could hold the morning run past its deadline.
 """
+import html
 import re
+from datetime import timedelta
 
 import feedparser
-import requests
 
-from config import USER_AGENT
+import net
 
 FEEDS = [
     ("WSJ Markets", "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"),
@@ -23,13 +28,14 @@ FEEDS = [
 
 WAYBACK_FEED = FEEDS[0][1]  # WSJ Markets — densest Wayback capture history
 WAYBACK_AVAILABLE = "https://archive.org/wayback/available"
+WAYBACK_PREFIX = "https://web.archive.org/web/"
 
 
 def _entry_to_data(entry, source):
     title = entry.title.strip()
     summary = ""
     if entry.get("summary"):
-        summary = re.sub(r"<[^>]+>", "", entry.summary).strip()
+        summary = html.unescape(re.sub(r"<[^>]+>", "", entry.summary)).strip()
         sentences = re.split(r"(?<=[.!?])\s+", summary)
         summary = " ".join(sentences[:2])
         if len(summary) > 280:
@@ -42,7 +48,7 @@ def _entry_to_data(entry, source):
 def get_data_live():
     for source, feed_url in FEEDS:
         try:
-            feed = feedparser.parse(feed_url)
+            feed = feedparser.parse(net.get(feed_url).content)
             if feed.entries:
                 return _entry_to_data(feed.entries[0], source)
         except Exception:
@@ -53,27 +59,24 @@ def get_data_live():
 def get_data_archived(d):
     """Real headline for a past date via Wayback Machine, or None."""
     try:
-        resp = requests.get(
+        snap = net.get_json(
             WAYBACK_AVAILABLE,
             params={"url": WAYBACK_FEED, "timestamp": f"{d:%Y%m%d}1300"},
-            timeout=25, headers={"User-Agent": USER_AGENT},
-        )
-        resp.raise_for_status()
-        snap = resp.json().get("archived_snapshots", {}).get("closest", {})
+        ).get("archived_snapshots", {}).get("closest", {})
         url, ts = snap.get("url"), snap.get("timestamp", "")
         if not url or not ts:
             return None
-        snap_date = ts[:8]
-        accepted = {f"{d:%Y%m%d}"}
-        from datetime import timedelta
-        accepted.add(f"{d - timedelta(days=1):%Y%m%d}")
-        if snap_date not in accepted:
+        accepted = {f"{d:%Y%m%d}", f"{d - timedelta(days=1):%Y%m%d}"}
+        if ts[:8] not in accepted:
+            return None
+        # The API hands back http:// links: go straight to https, and only
+        # ever to the archive itself.
+        url = re.sub(r"^http://", "https://", url)
+        if not url.startswith(WAYBACK_PREFIX):
             return None
         # 'id_' suffix on the timestamp serves the raw original bytes
-        raw_url = re.sub(r"(/web/\d+)/", r"\1id_/", url)
-        raw = requests.get(raw_url, timeout=30, headers={"User-Agent": USER_AGENT})
-        raw.raise_for_status()
-        feed = feedparser.parse(raw.content)
+        raw_url = re.sub(r"(/web/\d+)/", r"\1id_/", url, count=1)
+        feed = feedparser.parse(net.get(raw_url, timeout=(6, 30)).content)
         if feed.entries:
             return _entry_to_data(feed.entries[0], "WSJ Markets")
     except Exception:

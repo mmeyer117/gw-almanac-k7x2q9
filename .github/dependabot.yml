@@ -1,0 +1,21 @@
+# Keeps the pinned action commits and the hash-locked Python packages current.
+# At most one grouped pull request per ecosystem per month. Nothing merges by
+# itself: after merging one, run the workflow by hand with "dry_run" ticked
+# to see both jobs still work before the next morning depends on it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]

@@ -1,5 +1,9 @@
-/* Minimal service worker: cache-first shell, network-first data. */
-var VERSION = "ga-v8";
+/* Minimal service worker: cache-first shell, network-first data.
+   Bump VERSION on every change to the site's own files. The data cache has
+   its own name so a bump doesn't throw away the reports a phone has saved
+   for offline reading. */
+var VERSION = "ga-v9";
+var DATA = "ga-data-v1";
 var SHELL = [
   "./",
   "index.html",
@@ -25,11 +29,21 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== VERSION; })
+      return Promise.all(keys.filter(function (k) { return k !== VERSION && k !== DATA; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
+
+/** Keep a copy, but only of a real answer: a 404 or a server error that got
+    cached would be served again and again in place of the file. */
+function keep(cacheName, request, resp) {
+  if (resp && resp.ok && resp.type === "basic") {
+    var copy = resp.clone();
+    caches.open(cacheName).then(function (c) { return c.put(request, copy); }).catch(function () {});
+  }
+  return resp;
+}
 
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
@@ -38,21 +52,17 @@ self.addEventListener("fetch", function (e) {
   if (url.pathname.indexOf("/data/") >= 0) {
     // data: network first, fall back to cache (offline reads yesterday's copy)
     e.respondWith(
-      fetch(e.request).then(function (resp) {
-        var copy = resp.clone();
-        caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
-        return resp;
-      }).catch(function () { return caches.match(e.request); })
+      fetch(e.request).then(function (resp) { return keep(DATA, e.request, resp); })
+        .catch(function () {
+          return caches.match(e.request).then(function (hit) { return hit || Response.error(); });
+        })
     );
   } else {
-    // shell: cache first
+    // shell: cache first. The page reads its own query string (?theme=...),
+    // so the same cached file answers whatever the query is.
     e.respondWith(
-      caches.match(e.request).then(function (hit) {
-        return hit || fetch(e.request).then(function (resp) {
-          var copy = resp.clone();
-          caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
-          return resp;
-        });
+      caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+        return hit || fetch(e.request).then(function (resp) { return keep(VERSION, e.request, resp); });
       })
     );
   }

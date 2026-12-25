@@ -16,20 +16,27 @@
     current: null,      // date shown in day view
     chartsReady: false,
     charts: [],         // live Chart instances to destroy on view change
+    seq: 0,             // bumped by every render; a late answer for an older one is dropped
   };
 
   /* ---------------- utils ---------------- */
 
+  /** Safe in element text and in attributes quoted either way. Everything
+      that comes out of a data file goes through this, feed text or not. */
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  /** Links come from outside feeds: only ever render plain https ones. */
+  /** Links come from outside feeds: the only place a report may link to is
+      the dictionary the word came from. */
+  var LINK_PREFIX = "https://www.merriam-webster.com/";
   function safeUrl(u) {
-    return typeof u === "string" && u.indexOf("https://") === 0 ? u : "";
+    return typeof u === "string" && u.indexOf(LINK_PREFIX) === 0 ? u : "";
   }
+
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   function fetchJSON(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) {
@@ -69,7 +76,7 @@
   /** Teams with results, most recently active first. */
   function teamOrder() {
     var tb = state.index.team_badges || {};
-    var last = function (t) { return Object.keys(tb[t]).sort().pop() || ""; };
+    var last = function (t) { return Object.keys(tb[t] || {}).sort().pop() || ""; };
     return Object.keys(tb).sort(function (a, b) { return last(a) < last(b) ? 1 : -1; });
   }
 
@@ -132,7 +139,9 @@
 
     $view.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
 
+    var seq = ++state.seq;
     getReport(date).then(function (rep) {
+      if (seq !== state.seq) return;   // the reader has moved on
       var s = rep.sections || {};
       var html = "";
 
@@ -161,7 +170,7 @@
             bits += "<div class='next-label'>next: <b>" + esc(t.next.label) + "</b> " +
               (t.next.is_home ? "vs. " : "@ ") + esc(t.next.opponent) + "</div>";
           }
-          return "<div class='gameline'><span class='team-emoji'>" + t.emoji +
+          return "<div class='gameline'><span class='team-emoji'>" + esc(t.emoji) +
             "</span><span class='team-name'>" + esc(t.team) +
             "</span><div class='game-bits'>" + bits + "</div></div>";
         }).join("");
@@ -173,7 +182,7 @@
           '<div class="word-head"><span class="word-word">' + esc(s.word.word) + "</span>" +
           (s.word.part_of_speech ? '<span class="word-pos">' + esc(s.word.part_of_speech) + "</span>" : "") +
           "</div><p class='word-def'>" + esc(s.word.definition) + "</p>" +
-          (safeUrl(s.word.url) ? '<p class="src-note"><a href="' + esc(s.word.url) + '" target="_blank" rel="noopener noreferrer">Merriam-Webster ↗</a></p>' : ""));
+          (safeUrl(s.word.url) ? '<p class="src-note"><a href="' + esc(safeUrl(s.word.url)) + '" target="_blank" rel="noopener noreferrer">Merriam-Webster ↗</a></p>' : ""));
       }
 
       if (s.sports_fact) {
@@ -197,7 +206,7 @@
 
       if (s.history) {
         html += card("This Day in History", "📜",
-          "<p class='body-text'><strong>" + esc(s.history.year) + ".</strong> " + esc(s.history.text) + "</p>");
+          "<p class='body-text'><strong>" + esc(window.yearLabel(s.history.year)) + ".</strong> " + esc(s.history.text) + "</p>");
       }
 
       if (s.spotlight || s.song) {
@@ -227,6 +236,7 @@
       }
       window.bindChatSettings($view);
     }).catch(function () {
+      if (seq !== state.seq) return;
       $view.innerHTML = '<p class="empty-note">Couldn’t load this day’s report.</p>';
     });
   }
@@ -242,8 +252,15 @@
   $prevBtn.addEventListener("click", function () { shiftDay(-1); });
   $nextBtn.addEventListener("click", function () { shiftDay(1); });
 
+  /** True when the arrow keys belong to whatever has focus: a text field
+      (the chat-names panel) or a picker (theme, motion). */
+  function typingIn(el) {
+    return !!(el && el.closest && el.closest("input, textarea, select, [contenteditable]"));
+  }
+
   document.addEventListener("keydown", function (e) {
     if (!state.current || $dayNav.hidden) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typingIn(e.target)) return;
     if (e.key === "ArrowLeft") shiftDay(-1);
     if (e.key === "ArrowRight") shiftDay(1);
   });
@@ -251,7 +268,8 @@
   // swipe between days
   var touchX = null, touchY = null;
   $view.addEventListener("touchstart", function (e) {
-    if (e.touches.length === 1) {
+    touchX = touchY = null;
+    if (e.touches.length === 1 && !typingIn(e.target)) {
       touchX = e.touches[0].clientX;
       touchY = e.touches[0].clientY;
     }
@@ -275,6 +293,7 @@
     $dayNav.hidden = true;
     window.flapSet($flap, "ARCHIVE");
     destroyCharts();
+    state.seq++;
 
     var latest = parseDate(state.dates[state.dates.length - 1]);
     var earliest = parseDate(state.dates[0]);
@@ -319,14 +338,16 @@
     for (var i = 0; i < first.getDay(); i++) html += "<div></div>";
     var daysInMonth = new Date(y, m + 1, 0).getDate();
     var todayStr = state.dates[state.dates.length - 1];
+    var teams = teamOrder();   // once per draw, not once per day cell
 
     for (var day = 1; day <= daysInMonth; day++) {
       var ds = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
       var has = state.dates.indexOf(ds) >= 0;
       var dots = "";
-      teamOrder().forEach(function (team) {
+      teams.forEach(function (team) {
         var b = (state.index.team_badges[team] || {})[ds];
-        if (b) dots += '<span class="cal-dot ' + b + '" title="' + esc(team + " " + BADGE_LABEL[b]) + '"></span>';
+        // only the known result codes ever become a class name
+        if (BADGE_LABEL[b]) dots += '<span class="cal-dot ' + b + '" title="' + esc(team + " " + BADGE_LABEL[b]) + '"></span>';
       });
       if (!dots && has) dots = '<span class="cal-dot"></span>';
       var dot = dots ? '<span class="cal-dots">' + dots + "</span>" : "";
@@ -380,6 +401,7 @@
     var box = document.getElementById("search-results");
     var zone = document.getElementById("cal-zone");
     if (!box) return;
+    var seq = ++state.seq;   // any earlier search still loading is now stale
     if (!q || q.length < 2) {
       box.innerHTML = "";
       if (zone) zone.style.display = "";
@@ -387,12 +409,13 @@
     }
     box.innerHTML = '<div class="skeleton" style="height:48px"></div>';
     getAllReports().then(function (reports) {
+      if (seq !== state.seq) return;   // a newer search, or another page
       var needle = q.toLowerCase();
       var hits = [];
       reports.forEach(function (rep) {
         var text = reportText(rep);
         var at = text.toLowerCase().indexOf(needle);
-        if (at >= 0) {
+        if (at >= 0 && DATE_RE.test(rep.date)) {
           var start = Math.max(0, at - 46);
           hits.push({
             date: rep.date,
@@ -438,13 +461,15 @@
     destroyCharts();
     $view.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
 
+    var seq = ++state.seq;
     Promise.all([getAllReports(), loadChartJs()]).then(function (res) {
+      if (seq !== state.seq) return;   // the reader has moved on
       var reports = res[0];
       var s = computeStats(reports);
       var html = "";
 
       s.teams.forEach(function (t) {
-        html += card(t.team + " Results", TEAM_EMOJI[t.team] || "🏟",
+        html += card(esc(t.team) + " Results", TEAM_EMOJI[t.team] || "🏟",
           '<div class="team-record">' + t.record + '<span>' + t.recordFormat + "</span></div>" +
           '<div class="resultstrip">' + t.recent.map(function (r) {
             return '<span class="chip ' + r.badge + '" title="' + esc(r.date + " " + BADGE_LABEL[r.badge]) +
@@ -541,6 +566,7 @@
         },
       }));
     }).catch(function (e) {
+      if (seq !== state.seq) return;
       $view.innerHTML = '<p class="empty-note">Stats unavailable: ' + esc(e.message) + "</p>";
     });
   }
@@ -569,7 +595,8 @@
 
     var teams = teamOrder().map(function (team) {
       var tb = state.index.team_badges[team] || {};
-      var games = Object.keys(tb).sort().map(function (d) { return { date: d, badge: tb[d] }; });
+      var games = Object.keys(tb).sort().map(function (d) { return { date: d, badge: tb[d] }; })
+        .filter(function (g) { return BADGE_LABEL[g.badge]; });   // known result codes only
       var fmt = TEAM_RECORD[team] || ["W", "L"];
       function rec(list) {
         return fmt.map(function (code) {
@@ -604,7 +631,7 @@
 
     return {
       song: toSorted(songCounts),
-      songFair: Math.round(reports.length / 6 * 10) / 10,
+      songFair: Math.round(reports.length / Math.max(1, (state.index.personas || []).length) * 10) / 10,
       spot: toSorted(spotCounts),
       spotWeeks: Object.keys(spotByWeek).length,
       words: words.reverse(),
@@ -621,6 +648,13 @@
   function route() {
     var h = location.hash || "#/today";
     destroyCharts();
+    if (!state.dates.length) {
+      state.seq++;
+      $dayNav.hidden = true;
+      $view.innerHTML = '<p class="empty-note">No data yet. Run the daily report once.</p>';
+      window.flapSet($flap, "NO DATA");
+      return;
+    }
     if (h.indexOf("#/day/") === 0) {
       var d = h.slice(6);
       if (state.dates.indexOf(d) >= 0) return renderDay(d);
@@ -646,7 +680,7 @@
   fetchJSON("data/index.json").then(function (index) {
     state.index = index;
     if (!index.team_badges) index.team_badges = { Cardinals: index.badges || {} };
-    state.dates = index.dates.slice().sort();
+    state.dates = (index.dates || []).filter(function (d) { return DATE_RE.test(d); }).sort();
     route();
   }).catch(function () {
     $view.innerHTML = '<p class="empty-note">No data yet. Run the daily report once.</p>';

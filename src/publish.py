@@ -8,6 +8,7 @@ docs/data/index.json                date list + per-day badges for the archive
 """
 import json
 import os
+import re
 from datetime import date, timedelta
 
 from config import DOCS_DATA_DIR, REPORTS_DIR, SITE_NAME, load_personas
@@ -22,6 +23,16 @@ def write_report_json(report):
     return path
 
 
+_REPORT_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
+
+
+def report_files():
+    """Sorted report filenames (YYYY-MM-DD.json). Anything else that ends up
+    in the folder is ignored, here and by every script."""
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    return sorted(fn for fn in os.listdir(REPORTS_DIR) if _REPORT_FILE.match(fn))
+
+
 def _badge_from_game(game):
     if not game:
         return None
@@ -30,16 +41,13 @@ def _badge_from_game(game):
     if game.get("won") is True:
         return "W"
     if game.get("won") is False:
-        return "OTL" if game.get("overtime") else "L"
+        # Only hockey has an overtime-loss column; a loss on penalties is a loss.
+        return "OTL" if game.get("overtime") in ("OT", "SO") else "L"
     return None
 
 
 def rebuild_index():
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    dates = sorted(
-        fn[:-5] for fn in os.listdir(REPORTS_DIR)
-        if fn.endswith(".json") and len(fn) == 15
-    )
+    dates = [fn[:-5] for fn in report_files()]
 
     team_badges = {}
     for d in dates:

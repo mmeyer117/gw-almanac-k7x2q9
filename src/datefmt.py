@@ -3,7 +3,6 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 CT = ZoneInfo("America/Chicago")
-UTC = ZoneInfo("UTC")
 
 
 def now_ct():

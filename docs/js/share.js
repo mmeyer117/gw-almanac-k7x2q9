@@ -10,6 +10,18 @@
 
   var DEFAULT_HEADER = "🗞️ THE GATEWAY ALMANAC";
 
+  /** Safe in element text and in attributes quoted either way. */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /** 1904 -> "1904"; -44 -> "44 BC". Mirrors year_label() in src/sections/history.py. */
+  window.yearLabel = function (y) {
+    return typeof y === "number" && y < 0 ? (-y) + " BC" : String(y);
+  };
+
   function prefs() {
     try { return JSON.parse(localStorage.getItem("ga-chat-prefs") || "{}"); }
     catch (e) { return {}; }
@@ -71,7 +83,7 @@
         (s.quote.author ? " — " + s.quote.author : ""));
     }
     if (s.history) {
-      blocks.push("📜 THIS DAY IN HISTORY\nOn this day in " + s.history.year + ", " + s.history.text);
+      blocks.push("📜 THIS DAY IN HISTORY\nOn this day in " + window.yearLabel(s.history.year) + ", " + s.history.text);
     }
     if (s.spotlight) {
       blocks.push("⭐ SPOTLIGHT\n" +
@@ -118,15 +130,15 @@
     var p = prefs();
     var names = p.names || {};
     var rows = personas.map(function (per) {
-      return '<label class="names-row"><span>' + per + ' →</span>' +
-        '<input data-persona="' + per + '" value="' + (names[per] || "").replace(/"/g, "&quot;") +
-        '" placeholder="' + per + '" autocomplete="off"></label>';
+      return '<label class="names-row"><span>' + esc(per) + ' →</span>' +
+        '<input data-persona="' + esc(per) + '" value="' + esc(names[per] || "") +
+        '" placeholder="' + esc(per) + '" autocomplete="off"></label>';
     }).join("");
     return '<details class="chat-setup"><summary>⚙ chat names (stored only on this device)</summary>' +
       '<div class="names-grid">' +
       '<label class="names-row"><span>header</span>' +
-      '<input id="pref-header" value="' + (p.header || "").replace(/"/g, "&quot;") +
-      '" placeholder="' + DEFAULT_HEADER + '" autocomplete="off"></label>' +
+      '<input id="pref-header" value="' + esc(p.header || "") +
+      '" placeholder="' + esc(DEFAULT_HEADER) + '" autocomplete="off"></label>' +
       rows +
       '<button class="save-names" id="save-names">Save</button>' +
       "</div></details>";

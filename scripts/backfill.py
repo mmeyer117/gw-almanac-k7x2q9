@@ -1,6 +1,7 @@
 """Backfill historical reports with REAL data (no synthesis).
 
     python scripts/backfill.py 2026-05-12 2026-06-10
+    python scripts/backfill.py 2026-05-12 2026-06-10 --overwrite
 
 Per date:
 - Word        -> Merriam-Webster per-date archive page
@@ -10,11 +11,16 @@ Per date:
 - Market      -> Wayback Machine snapshot of the WSJ Markets feed for that
                  exact day (or the day before); omitted when no capture exists
 - Fact/Song   -> deterministic from local data (seeded by date)
-- Spotlight   -> simulated week-by-week so the sequence matches what live
-                 runs would have produced; state.json is left at the final week
+- Spotlight   -> a week that already has a published spotlight keeps it;
+                 other weeks are picked in order, each avoiding the week before
 
-Existing report files are overwritten (idempotent).
+Days that already have a report are SKIPPED unless --overwrite is given: a
+report published on its own morning holds that morning's live market
+headline, which an archived snapshot can only approximate or lose.
+
+state.json is only moved forward, never back to an older week.
 """
+import argparse
 import os
 import sys
 import time
@@ -23,9 +29,10 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 import report as report_mod
+from config import REPORTS_DIR
 from publish import rebuild_index, write_report_json
 from sections import spotlight, stl_sports
-from sections.spotlight import _save_state, pick_for_week, week_key
+from sections.spotlight import pick_for_week, published_persona, week_key
 
 
 def daterange(start, end):
@@ -39,10 +46,26 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    start = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 2 else date.today() - timedelta(days=29)
-    end = date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else date.today()
+    parser = argparse.ArgumentParser(description="Backfill reports for a date range")
+    parser.add_argument("start", nargs="?", help="YYYY-MM-DD (default: 29 days ago)")
+    parser.add_argument("end", nargs="?", help="YYYY-MM-DD (default: today)")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="regenerate days that already have a report")
+    args = parser.parse_args()
 
-    print(f"Backfilling {start} .. {end}")
+    both = args.start and args.end
+    start = date.fromisoformat(args.start) if both else date.today() - timedelta(days=29)
+    end = date.fromisoformat(args.end) if both else date.today()
+
+    def exists(d):
+        return os.path.exists(os.path.join(REPORTS_DIR, f"{d.isoformat()}.json"))
+
+    todo = [d for d in daterange(start, end) if args.overwrite or not exists(d)]
+    skipped = (end - start).days + 1 - len(todo)
+    print(f"Backfilling {start} .. {end}: {len(todo)} day(s) to write"
+          + (f", {skipped} already published (use --overwrite to redo them)" if skipped else ""))
+    if not todo:
+        return
 
     print("Prefetching ESPN schedules (one set of calls for the whole window)...")
     espn_events = {}
@@ -57,20 +80,18 @@ def main():
             print(f"  {team}: FAILED ({e})")
             espn_events[team] = []
 
-    # Simulate spotlight weeks in order so picks chain correctly
-    weeks = []
+    # Spotlight, week by week in order. What was already published stands;
+    # a new pick avoids the week before it.
+    week_picks = {}
+    prev = published_persona(week_key(start - timedelta(days=7)))
     for d in daterange(start, end):
         wk = week_key(d)
-        if wk not in weeks:
-            weeks.append(wk)
-    week_picks = {}
-    prev = None
-    for wk in weeks:
-        week_picks[wk] = pick_for_week(wk, previous_persona=prev)
-        prev = week_picks[wk]
+        if wk not in week_picks:
+            week_picks[wk] = published_persona(wk) or pick_for_week(wk, previous_persona=prev)
+            prev = week_picks[wk]
 
     summary = []
-    for d in daterange(start, end):
+    for d in todo:
         wk = week_key(d)
         state = {"spotlight_week": wk, "spotlight_persona": week_picks[wk]}
         rep = report_mod.build(d, live=False, espn_events=espn_events,
@@ -87,10 +108,11 @@ def main():
     print(f"\nindex.json: {len(index['dates'])} dates, latest {index['latest']}, "
           f"{len(index['badges'])} badge days")
 
-    # Leave live state.json at the final simulated week
     last_wk = week_key(end)
-    _save_state({"spotlight_week": last_wk, "spotlight_persona": week_picks[last_wk]})
-    print(f"state.json -> {last_wk}: {week_picks[last_wk]}")
+    if spotlight.remember(last_wk, week_picks[last_wk]):
+        print(f"state.json -> {last_wk}: {week_picks[last_wk]}")
+    else:
+        print("state.json left alone (it already holds a later week)")
 
     gaps = [(d, m) for d, _, m in summary if m]
     if gaps:

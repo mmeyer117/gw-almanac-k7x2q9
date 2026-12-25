@@ -52,12 +52,31 @@ Repo → Actions → "Daily report" → **Run workflow** (manual runs bypass the
 time gate). Confirm: a new commit lands with
 `docs/data/reports/<today>.json`, and the site shows today.
 
+A manual run publishes only if today has no report yet. To regenerate a
+day that is already published, tick **force** in the Run workflow box (or
+pass `-f force=true` to `gh workflow run`).
+
+To test the workflow without changing the site, tick **dry_run**: both jobs
+run in full (install, generate, hand-over, checks, commit) and the commit
+is simply not pushed. Do this after any change to the workflow, the
+requirements, or a merged Dependabot update.
+
 From then on it publishes early morning daily: four cron attempts an hour
 apart (5:20-8:20 AM CT summer / 4:20-7:20 winter), whichever fires first
 wins, and the guard dedupes to exactly one publish per day. GitHub cron
 drift is tolerated until noon CT. Hard requirement: report ready by
-8:45 AM CT — the redundancy exists to make a miss require four
-independent cron failures.
+8:45 AM CT.
+
+GitHub's own cron has been arriving hours late, so in practice the deadline
+is met by an outside scheduler calling `workflow_dispatch`. Because those
+calls are deduped like the crons, the scheduler can safely call two or
+three times a morning (say 6:00, 6:40, 7:20): the first one publishes, the
+rest do nothing, and one failed call no longer costs the day.
+
+If most of the outside sources fail at once the run stops without
+publishing (it shows red and GitHub emails you); the next attempt tries
+again. A run that publishes with a section missing shows a warning on its
+summary page.
 
 ## 6. Local development
 
@@ -71,10 +90,20 @@ python -m http.server 4173 --directory docs       # local site preview
 `messages\today.txt` (real names) is gitignored; copy from there if you ran
 locally, or use the site's Copy for chat button.
 
+`pip install -r requirements.txt` installs the exact locked versions and
+checks every file's hash. To change or update a package, edit
+`requirements.in` and rebuild the lock (`pip install pip-tools` once):
+
+```powershell
+pip-compile --generate-hashes --output-file=requirements.txt requirements.in
+```
+
 ## 7. Adding or replacing images
 
 Put source art in `assets/brand/` and run
 `venv\Scripts\python scripts\make_brand_assets.py`. It strips every embedded
 metadata block (EXIF, XMP, content credentials) from the sources before
 anything is committed, and the icons it writes carry no metadata at all.
-Never commit an image that hasn't been through it.
+Never commit an image that hasn't been through it. It needs Pillow
+(`pip install -r requirements-dev.txt`) and only accepts JPEG sources: any
+other file in `assets/brand/` stops it.

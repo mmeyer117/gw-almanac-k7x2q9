@@ -27,5 +27,9 @@ def send_telegram(text):
         resp.raise_for_status()
         return True
     except requests.RequestException as e:
-        print(f"Telegram delivery failed: {e}", file=sys.stderr)
+        # Never print the exception itself: its text includes the request
+        # URL, and the URL includes the bot token.
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        detail = f" (HTTP {status})" if status else ""
+        print(f"Telegram delivery failed: {type(e).__name__}{detail}", file=sys.stderr)
         return False

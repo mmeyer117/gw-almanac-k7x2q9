@@ -13,6 +13,7 @@ from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from config import REPORTS_DIR
+from publish import report_files
 from sections import song
 from sections.spotlight import _save_state, pick_for_week, week_key
 
@@ -21,7 +22,9 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    files = sorted(fn for fn in os.listdir(REPORTS_DIR) if fn.endswith(".json"))
+    files = report_files()
+    if not files:
+        sys.exit("No reports to resync.")
     dates = [date.fromisoformat(fn[:-5]) for fn in files]
 
     # Re-simulate the weekly spotlight chain in order

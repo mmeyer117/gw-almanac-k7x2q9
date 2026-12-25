@@ -1,5 +1,70 @@
 # Changelog
 
+## v2.9 — 2026-12-24
+
+Fixes and hardening from a full code review. No change to the report format.
+
+### Fixes
+- **Word of the Day**: Merriam-Webster redesigned its page in September and
+  the parser had silently fallen back to RSS every day since. It reads the
+  new layout again (old layout kept as a second try), only accepts the page
+  for the date asked for, and says on stderr which source it used.
+- **Arrow keys** no longer change the day while typing in the chat-names
+  panel or using the Theme/Motion pickers (typed names were being lost).
+- **Spotlight**: regenerating a past day (`main.py --date`) rewound
+  `state.json`, and the next live run could then announce a different
+  spotlight mid-week. The published archive now decides (a week that
+  already names a spotlight keeps it) and `state.json` only moves forward.
+  `--no-publish` no longer writes `state.json` either.
+- **Sports**: a knockout game level after extra time is a win or loss on
+  penalties ("W 1-1 (PK)"), not a draw; postponed and canceled games are no
+  longer announced as the next game.
+- **History**: the tragedy filter's word stems never matched ("assassinated",
+  "executed", "kills", "died" all got through); BC years read "44 BC"
+  instead of "-44".
+- **Quotes**: `{{w|Name}}` links keep their words; footnotes, leftover HTML
+  tags and entities are cleaned.
+- **Site**: a slow answer for one view can no longer overwrite the view the
+  reader has moved on to; the archive no longer breaks with zero reports;
+  Stats "fair share" follows the roster size.
+- `backfill.py` skips days that already have a report unless `--overwrite`
+  (it used to replace live-captured sections), and scripts ignore stray
+  files in the reports folder.
+
+### Reliability (the 8:45 AM deadline)
+- Every outside request goes through `src/net.py`: a timeout, one retry, and
+  a per-host breaker. Feeds were previously fetched by feedparser with no
+  timeout at all, so one stalled feed could hang the run.
+- A live run that gets fewer than two of the four outside sources back
+  stops **without publishing** (exit code 2), so the day's later attempts
+  try again instead of being blocked by a near-empty report. Missing
+  sections show as a warning on the run page.
+- `workflow_dispatch` is deduped like the crons; regenerating a published
+  day needs `force`. An outside scheduler can therefore call more than once
+  a morning. A `dry_run` input runs both jobs in full and pushes nothing.
+  Jobs have time limits.
+
+### Security
+- Workflow split in two: the job that runs third-party packages has a
+  read-only token; the job that can write runs none of them and commits
+  only plain JSON at the expected report paths.
+- Dependencies locked to exact versions with file hashes and installed as
+  wheels only; actions pinned to commits; Dependabot config added.
+- Content-Security-Policy on the page (own scripts only). `esc()` now also
+  covers single quotes and is applied to every value from a data file; the
+  word link may only point at merriam-webster.com.
+- Quote and history text from publicly editable pages is dropped if it
+  contains a link or is implausibly long.
+- Service worker no longer caches error responses; saved reports live in
+  their own cache and survive version bumps. Service worker -> ga-v9.
+- Wayback fetches go straight to https and only to web.archive.org.
+- A Telegram failure no longer prints the request URL (which holds the bot
+  token).
+- `make_brand_assets.py` walks the whole JPEG (metadata between scans, and
+  anything appended after the picture, is removed), refuses damaged files,
+  and stops if the folder holds a non-JPEG it cannot clean.
+- `.gitignore` covers `.env*`, `*.local.json` and local tool settings.
+
 ## v2.8 — 2026-12-19
 
 - **Year-round masthead themes** (replaces the December-only dressing in

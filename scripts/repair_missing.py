@@ -15,7 +15,7 @@ from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from config import REPORTS_DIR
-from publish import rebuild_index
+from publish import rebuild_index, report_files
 from sections import history, market, quote, word
 
 RETRYABLE = {
@@ -32,9 +32,7 @@ def main():
 
     fixed = 0
     still_missing = []
-    for fn in sorted(os.listdir(REPORTS_DIR)):
-        if not fn.endswith(".json"):
-            continue
+    for fn in report_files():
         path = os.path.join(REPORTS_DIR, fn)
         with open(path, encoding="utf-8") as f:
             rep = json.load(f)

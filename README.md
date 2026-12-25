@@ -20,11 +20,14 @@ No AI generates facts at runtime. Every section is API- or archive-backed:
 
 ```
 src/                 pipeline (one module per section + report/publish/delivery)
+                     net.py: every outside request (timeout, retry, per-host breaker)
 scripts/             backfill.py (historical days), repair_missing.py
 config/              personas.json (public) · private.local.json (gitignored)
 docs/                the static site — GitHub Pages serves this directory
 docs/data/reports/   one JSON per day (personas only, no private names)
 .github/workflows/   daily.yml — early-morning Central, DST-safe, commits the day's data
+requirements.in      what the pipeline imports
+requirements.txt     the same, locked to exact versions with file hashes
 state.json           weekly spotlight persistence (persona name only)
 ```
 
@@ -35,7 +38,7 @@ python -m venv venv
 venv\Scripts\pip install -r requirements.txt
 venv\Scripts\python src\main.py              # today: print + publish JSON
 venv\Scripts\python src\main.py --date 2026-05-20   # regenerate a past day
-venv\Scripts\python scripts\backfill.py 2026-05-12 2026-06-10
+venv\Scripts\python scripts\backfill.py 2026-05-12 2026-06-10   # fills missing days only
 python -m http.server 4173 --directory docs  # then open http://localhost:4173
 ```
 
@@ -47,9 +50,30 @@ The repo, the committed state, and all published JSON contain **persona names
 only**. Real display names and the private chat header live exclusively in
 `config/private.local.json` (gitignored) on the maintainer's machine. The
 workflow is given no private config and never prints report text, because
-Actions logs on a public repo are public. The site sets `noindex`, sends no
-referrer, and robots-disallows everything. Images are stripped of embedded
+Actions logs on a public repo are public. Images are stripped of embedded
 metadata before they are committed.
+
+What the site does and does not do about search engines: the page itself
+carries `noindex` and sends no referrer. That is all. `docs/robots.txt` has
+no effect while the site lives under a repository path (crawlers only read
+a robots file at the root of a host), the JSON under `docs/data/` cannot
+carry `noindex`, and this repository is public. Treat everything in the
+repo as public and findable; the privacy comes from it holding persona
+names only.
+
+## Security model
+
+- The daily workflow is two jobs. *generate* runs the Python packages and
+  reads the outside sources with a read-only token. *publish* holds the
+  write token, runs none of that code, and commits only if what it was
+  handed is plain JSON at the expected report paths.
+- Python packages are locked to exact versions with file hashes
+  (`requirements.txt`, built from `requirements.in`); actions are pinned to
+  commits. Dependabot proposes updates monthly.
+- The page allows only its own scripts (Content-Security-Policy in
+  `docs/index.html`), and every value from a data file is escaped.
+- Text from publicly editable sources (Wikiquote, Wikipedia) is dropped if
+  it contains a link or is implausibly long.
 
 The site's **📋 Copy for chat** button produces the message-formatted text for
 any day; the optional "chat names" panel substitutes real display names from

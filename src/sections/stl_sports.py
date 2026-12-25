@@ -14,7 +14,9 @@ Fixes vs v1 (all confirmed by probing the real API):
 
 Rules: in-season teams only; next game shown only when it's within
 NEXT_GAME_WINDOW_DAYS; only data present in the API response — never
-fabricate pitchers, goalies, lineups, or series framing.
+fabricate pitchers, goalies, lineups, or series framing. Postponed and
+canceled games are dropped rather than advertised. A knockout game level
+after extra time is a win or a loss on penalties ("PK"), not a draw.
 
 `events_override` lets the backfill inject a pre-fetched, cached event list
 per team (from date-range scoreboard queries) instead of hitting the API for
@@ -22,10 +24,8 @@ every backdated day.
 """
 from datetime import timedelta
 
-import requests
-
-from config import USER_AGENT
-from datefmt import CT, game_time_label, now_ct, parse_espn_date, to_ct
+import net
+from datefmt import game_time_label, now_ct, parse_espn_date, to_ct
 
 TEAMS = {
     "Cardinals": {
@@ -52,10 +52,7 @@ NEXT_GAME_WINDOW_DAYS = 7
 
 
 def _get(url, params=None):
-    resp = requests.get(url, params=params, timeout=20,
-                        headers={"User-Agent": USER_AGENT})
-    resp.raise_for_status()
-    return resp.json()
+    return net.get_json(url, params=params)
 
 
 def _score_value(raw):
@@ -147,6 +144,11 @@ def _parse_event(ev, team_id):
     opp_team = them.get("team", {})
 
     status = (comp.get("status") or {}).get("type", {})
+    # A game that is off must not be announced as "Next: Today 6:45 PM".
+    state = f"{status.get('name', '')} {status.get('description', '')}".upper()
+    if "POSTPON" in state or "CANCEL" in state:
+        return None
+
     team_score = _score_value(us.get("score"))
     opp_score = _score_value(them.get("score"))
 
@@ -157,14 +159,21 @@ def _parse_event(ev, team_id):
             won = float(team_score) > float(opp_score)
         except ValueError:
             won = None
-    if status.get("completed") and team_score is not None and team_score == opp_score:
-        draw = True
-        won = False
 
     # Hockey: "Final/OT" or "Final/SO" — an OT/shootout loss is its own
     # standings column (W-L-OTL), so keep it distinguishable.
     detail = (status.get("shortDetail") or status.get("detail") or "").upper()
     overtime = "SO" if "/SO" in detail else ("OT" if "/OT" in detail else None)
+
+    if status.get("completed") and team_score is not None and team_score == opp_score:
+        # Level on the scoreboard. A knockout game still has a winner, decided
+        # on penalties, and ESPN flags it; with no flagged winner it's a draw.
+        if us.get("winner") is True or them.get("winner") is True:
+            won = us.get("winner") is True
+            overtime = "PK"
+        else:
+            draw = True
+            won = False
 
     # Unconfirmed kickoff (e.g. an if-necessary playoff game): ESPN fills in a
     # placeholder time — never present it as real.

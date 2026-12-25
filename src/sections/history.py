@@ -11,9 +11,8 @@ Editorial filters:
 import random
 import re
 
-import requests
-
-from config import USER_AGENT
+import net
+from sanitize import acceptable
 
 ENDPOINT = "https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/events/{month}/{day}"
 
@@ -30,20 +29,37 @@ SKIP_KEYWORDS = [
     "Nagasaki",
 ]
 
+# Word stems carry their endings explicitly: a bare stem between two \b
+# anchors ("assassinat") can never match a real word.
 TRAGEDY_PATTERN = re.compile(
-    r"\b(kill|killed|killing|massacre|mass shooting|shooting|bombing|"
-    r"terrorist|assassinat|execut|crashes|crash kills|dead|deaths)\b",
+    r"\b(kill(?:s|ed|ing|er|ers)?|massacres?|massacred|mass shooting|shootings?|"
+    r"bombings?|bombed|terrorists?|terrorism|assassinat(?:e|es|ed|ion|ions)|"
+    r"execut(?:ed|es|ion|ions)|murder(?:s|ed|er|ers)?|crash(?:es|ed)?|"
+    r"dead|deaths?|die[sd]?|dying|perish(?:es|ed)?|genocide|torpedo(?:ed|es)?|"
+    r"sank|sunk|drown(?:s|ed|ing)?|casualt(?:y|ies)|fatalit(?:y|ies))\b",
     re.IGNORECASE,
 )
+
+# The page behind this feed can be edited by anyone.
+MAX_EVENT_CHARS = 500
+
+
+def _usable(ev):
+    return isinstance(ev.get("year"), int) and acceptable(ev.get("text"), MAX_EVENT_CHARS)
+
+
+def year_label(year):
+    """1904 -> '1904'; -44 -> '44 BC'. Mirrored by yearLabel() in docs/js/share.js."""
+    if isinstance(year, int) and year < 0:
+        return f"{-year} BC"
+    return str(year)
 
 
 def get_data(d):
     """Returns {year, text} or None."""
     url = ENDPOINT.format(month=d.month, day=d.day)
     try:
-        resp = requests.get(url, timeout=20, headers={"User-Agent": USER_AGENT})
-        resp.raise_for_status()
-        events = resp.json().get("events", [])
+        events = [ev for ev in net.get_json(url).get("events", []) if _usable(ev)]
         if not events:
             return None
 
@@ -68,4 +84,4 @@ def get_data(d):
 def format_text(data):
     if not data:
         return None
-    return f"📜 THIS DAY IN HISTORY\nOn this day in {data['year']}, {data['text']}"
+    return f"📜 THIS DAY IN HISTORY\nOn this day in {year_label(data['year'])}, {data['text']}"

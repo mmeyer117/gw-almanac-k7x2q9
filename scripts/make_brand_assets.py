@@ -17,34 +17,80 @@ OUT = os.path.join(ROOT, "docs", "icons")
 CREAM = (246, 241, 230)  # matches --paper in style.css
 
 
+STANDALONE = {0x01} | set(range(0xD0, 0xD8))   # TEM, RST0-7: markers with no length
+
+
+def _clean_jpeg_bytes(data):
+    """The JPEG with every metadata segment removed and the picture data
+    untouched: EXIF/XMP (APP1), ICC (APP2), content credentials / C2PA
+    (APP11), IPTC (APP13), comments, and whatever follows end-of-image.
+    Keeps the JFIF header (APP0), the Adobe color marker (APP14) and the
+    codec tables.
+
+    The whole file is walked segment by segment, through every scan, so a
+    metadata block tucked between two scans of a progressive JPEG, or junk
+    appended after the picture (even junk that itself contains an
+    end-of-image marker), goes too. Raises ValueError on a file that does
+    not parse: better no logo than an unchecked one."""
+    if data[:2] != b"\xff\xd8":
+        raise ValueError("not a JPEG")
+    out = bytearray(b"\xff\xd8")
+    i, n = 2, len(data)
+    while True:
+        if i + 2 > n or data[i] != 0xFF:
+            raise ValueError("truncated or damaged JPEG")
+        while i + 2 < n and data[i + 1] == 0xFF:   # fill bytes before a marker
+            i += 1
+        marker = data[i + 1]
+        if marker == 0xD9:                         # end of image: stop here
+            out += b"\xff\xd9"
+            return bytes(out)
+        if marker in STANDALONE:
+            out += data[i:i + 2]
+            i += 2
+            continue
+        if i + 4 > n:
+            raise ValueError("truncated JPEG")
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        seg_end = i + 2 + length
+        if length < 2 or seg_end > n:
+            raise ValueError("damaged JPEG segment")
+        is_app = 0xE0 <= marker <= 0xEF
+        if (not is_app and marker != 0xFE) or marker in (0xE0, 0xEE):
+            out += data[i:seg_end]
+        i = seg_end
+        if marker == 0xDA:
+            # Start of scan: compressed picture data runs to the next real
+            # marker (0xFF00 is an escaped data byte, RSTn belongs to the scan).
+            j = i
+            while True:
+                j = data.find(b"\xff", j)
+                if j < 0 or j + 1 >= n:
+                    raise ValueError("JPEG has no end-of-image marker")
+                nxt = data[j + 1]
+                if nxt == 0x00 or 0xD0 <= nxt <= 0xD7:
+                    j += 2
+                elif nxt == 0xFF:
+                    j += 1
+                else:
+                    break
+            out += data[i:j]
+            i = j
+
+
 def strip_jpeg_metadata(path):
-    """Remove every metadata segment from a JPEG in place, without touching
-    the picture data: EXIF/XMP (APP1), ICC (APP2), content credentials /
-    C2PA (APP11), IPTC (APP13), comments, and anything after end-of-image.
-    Keeps only the JFIF header (APP0), the Adobe color marker (APP14) and
-    the codec tables. Returns the number of bytes removed."""
+    """Clean a JPEG in place (see _clean_jpeg_bytes). Returns the number of
+    bytes removed."""
     with open(path, "rb") as f:
         data = f.read()
-    if data[:2] != b"\xff\xd8":
-        return 0
-    out = bytearray(b"\xff\xd8")
-    i = 2
-    while i + 4 <= len(data) and data[i] == 0xFF:
-        marker = data[i + 1]
-        if marker == 0xDA:  # start of scan: the rest is picture data
-            end = data.rfind(b"\xff\xd9")
-            out += data[i:end + 2] if end > i else data[i:]
-            break
-        length = int.from_bytes(data[i + 2:i + 4], "big")
-        is_app = 0xE0 <= marker <= 0xEF
-        keep = (not is_app and marker != 0xFE) or marker in (0xE0, 0xEE)
-        if keep:
-            out += data[i:i + 2 + length]
-        i += 2 + length
-    removed = len(data) - len(out)
+    clean = _clean_jpeg_bytes(data)
+    # Belt and braces: cleaning what was just cleaned must change nothing.
+    if _clean_jpeg_bytes(clean) != clean:
+        raise ValueError(f"{path}: metadata survived cleaning")
+    removed = len(data) - len(clean)
     if removed:
         with open(path, "wb") as f:
-            f.write(out)
+            f.write(clean)
     return removed
 
 
@@ -98,10 +144,17 @@ def main():
     os.makedirs(OUT, exist_ok=True)
 
     # Privacy: source art must never carry embedded metadata into the repo.
-    for name in sorted(os.listdir(SRC)):
-        if name.lower().endswith((".jpg", ".jpeg")):
-            removed = strip_jpeg_metadata(os.path.join(SRC, name))
-            print(f"{name}: {'removed ' + str(removed) + ' bytes of metadata' if removed else 'no metadata'}")
+    # Only JPEGs can be cleaned here, so anything else in the folder stops
+    # the script instead of slipping through unchecked.
+    names = sorted(n for n in os.listdir(SRC) if not n.startswith("."))
+    other = [n for n in names if not n.lower().endswith((".jpg", ".jpeg"))]
+    if other:
+        raise SystemExit(
+            "assets/brand/ holds files this script cannot strip of metadata: "
+            + ", ".join(other) + ". Convert them to JPEG (or remove them) first.")
+    for name in names:
+        removed = strip_jpeg_metadata(os.path.join(SRC, name))
+        print(f"{name}: {'removed ' + str(removed) + ' bytes of metadata' if removed else 'no metadata'}")
 
     logo = crop_to_content(to_transparent(Image.open(os.path.join(SRC, "logo-full.jpg"))))
 

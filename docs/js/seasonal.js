@@ -63,7 +63,13 @@
     "City SC": ["#dd004a", "#0a1e3f", "#fed141"],
   };
 
-  function spec(name) { return SEASONAL[name] || ANYTIME[name] || null; }
+  // own entries only: spec("constructor") must not find Object's own
+  function spec(name) {
+    var own = Object.prototype.hasOwnProperty;
+    if (own.call(SEASONAL, name)) return SEASONAL[name];
+    if (own.call(ANYTIME, name)) return ANYTIME[name];
+    return null;
+  }
 
   function thanksgiving(year) {
     var first = new Date(year, 10, 1).getDay();           // 0 = Sunday
@@ -110,7 +116,7 @@
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       if (saved.theme === "auto" || saved.theme === "none" || spec(saved.theme)) c.theme = saved.theme;
-      if (MOTION.hasOwnProperty(saved.motion)) c.motion = saved.motion;
+      if (Object.prototype.hasOwnProperty.call(MOTION, saved.motion)) c.motion = saved.motion;
       // the first version had only an on/off switch
       if (localStorage.getItem("ga-season-off") === "1") {
         c.theme = "none";

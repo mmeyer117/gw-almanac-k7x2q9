@@ -1,20 +1,26 @@
 """Word of the Day — Merriam-Webster.
 
-Primary source: the per-date archive page (works for today AND any past date,
-verified live 2026-06-10):
+Primary source: the per-date archive page (works for today AND any past date):
     https://www.merriam-webster.com/word-of-the-day/YYYY-MM-DD
-Fallback for today's date: the WOTD RSS feed (10 most recent entries).
+It redirects to .../word-of-the-day/<word>-YYYY-MM-DD.
+Fallback for recent dates: the WOTD RSS feed (10 most recent entries).
+
+The page was redesigned in Sept 2026 and the old selectors silently stopped
+matching for months (every day fell through to RSS). The parser now reads
+the current layout first and the old one second, and get_data() says on
+stderr which source it used, so the next redesign is visible in the log.
 """
 import re
+import sys
 
 import feedparser
-import requests
 from bs4 import BeautifulSoup
 
-from config import USER_AGENT
+import net
 
 MW_FEED = "https://www.merriam-webster.com/wotd/feed/rss2"
 MW_ARCHIVE = "https://www.merriam-webster.com/word-of-the-day/{date}"
+MW_PREFIX = "https://www.merriam-webster.com/"
 
 POS_WORDS = (
     "noun", "verb", "adjective", "adverb", "preposition",
@@ -22,10 +28,58 @@ POS_WORDS = (
 )
 
 
+def _part_of_speech(soup):
+    # Current layout: <div data-test="wotd-word-entry"> ... <span>noun</span>
+    entry = soup.find(attrs={"data-test": "wotd-word-entry"}) or \
+        soup.find(class_=re.compile(r"wotd-word-entry"))
+    if entry:
+        for span in entry.find_all("span"):
+            candidate = span.get_text(strip=True).lower()
+            if candidate in POS_WORDS:
+                return candidate
+    # Layout before Sept 2026
+    old = soup.find("span", class_=re.compile(r"main-attr"))
+    if old:
+        candidate = old.get_text(strip=True).lower()
+        if candidate in POS_WORDS:
+            return candidate
+    return ""
+
+
+def _text(el):
+    """An element's text with its own spacing (no separators forced between
+    inline tags, which would put a space before commas and inside quotes)."""
+    return re.sub(r"\s+", " ", el.get_text()).strip()
+
+
+def _definition(soup):
+    # Current layout: <h2>What it Means</h2> followed by the body, whose first
+    # paragraph is the definition (the next one, starting "//", is the example).
+    heading = soup.find(
+        lambda tag: tag.name in ("h2", "h3") and
+        re.fullmatch(r"what it means", tag.get_text(" ", strip=True), re.IGNORECASE))
+    if heading:
+        body = heading.find_next_sibling()
+        for p in (body.find_all("p") if body else []):
+            text = _text(p)
+            if text and not text.startswith("//"):
+                return text
+    # Layout before Sept 2026
+    container = soup.find("div", class_=re.compile(r"wod-definition-container"))
+    if container:
+        p = container.find("p")
+        if p:
+            return _text(p)
+    return ""
+
+
 def _from_archive_page(d):
-    url = MW_ARCHIVE.format(date=d.isoformat())
-    resp = requests.get(url, timeout=20, headers={"User-Agent": USER_AGENT})
-    resp.raise_for_status()
+    resp = net.get(MW_ARCHIVE.format(date=d.isoformat()))
+    # An unknown date can redirect to some other day's word: only accept the
+    # page that is actually for this date.
+    url = resp.url
+    if not url.startswith(MW_PREFIX) or not url.rstrip("/").endswith(d.isoformat()):
+        return None
     soup = BeautifulSoup(resp.text, "html.parser")
 
     # <title>Word of the Day: Cordial | Merriam-Webster</title>
@@ -35,31 +89,21 @@ def _from_archive_page(d):
         return None
     word = m.group(1)
 
-    pos = ""
-    pos_el = soup.find("span", class_=re.compile(r"main-attr"))
-    if pos_el:
-        candidate = pos_el.get_text(strip=True).lower()
-        if candidate in POS_WORDS:
-            pos = candidate
-
-    definition = ""
-    container = soup.find("div", class_=re.compile(r"wod-definition-container"))
-    if container:
-        p = container.find("p")
-        if p:
-            definition = p.get_text(" ", strip=True)
+    definition = _definition(soup)
     if not definition:
         return None
 
-    return {"word": word, "part_of_speech": pos, "definition": definition, "url": url}
+    return {"word": word, "part_of_speech": _part_of_speech(soup),
+            "definition": definition, "url": url}
 
 
 def _from_rss(d):
-    feed = feedparser.parse(MW_FEED)
+    feed = feedparser.parse(net.get(MW_FEED).content)
     datestr = d.isoformat()
     for entry in feed.entries:
         # Entry links look like .../word-of-the-day/foible-2026-06-10
-        if not entry.get("link", "").endswith(datestr):
+        link = entry.get("link", "")
+        if not link.endswith(datestr):
             continue
         word = entry.title.strip()
         soup = BeautifulSoup(entry.description, "html.parser")
@@ -79,7 +123,7 @@ def _from_rss(d):
         if not definition:
             continue
         return {"word": word, "part_of_speech": pos, "definition": definition,
-                "url": entry.get("link", "")}
+                "url": link if link.startswith(MW_PREFIX) else ""}
     return None
 
 
@@ -89,11 +133,13 @@ def get_data(d):
         data = _from_archive_page(d)
         if data:
             return data
-    except Exception:
-        pass
+        print("word: the per-date page gave nothing usable; trying RSS", file=sys.stderr)
+    except Exception as e:
+        print(f"word: per-date page failed ({type(e).__name__}); trying RSS", file=sys.stderr)
     try:
         return _from_rss(d)
-    except Exception:
+    except Exception as e:
+        print(f"word: RSS failed too ({type(e).__name__})", file=sys.stderr)
         return None
 
 

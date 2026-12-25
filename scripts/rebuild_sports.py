@@ -13,7 +13,7 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from config import REPORTS_DIR
-from publish import rebuild_index
+from publish import rebuild_index, report_files
 from sections import stl_sports
 
 
@@ -21,7 +21,9 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    files = sorted(fn for fn in os.listdir(REPORTS_DIR) if fn.endswith(".json"))
+    files = report_files()
+    if not files:
+        sys.exit("No reports to rebuild.")
     dates = [date.fromisoformat(fn[:-5]) for fn in files]
     seasons = range(dates[0].year, dates[-1].year + 2)
 
