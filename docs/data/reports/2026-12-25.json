@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-25",
+  "display_date": "Friday, December 25, 2026",
+  "generated_at": "2026-12-25T12:00:17+00:00",
+  "sections": {
+    "word": {
+      "word": "genial",
+      "part_of_speech": "adjective",
+      "definition": "Someone or something described as genial is cheerful and pleasant.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/genial-2026-12-25"
+    },
+    "sports_fact": {
+      "text": "Wayne Gretzky has more career assists (1,963) than any other player has total points. You could erase every goal he ever scored and he'd still be the NHL's all-time scoring leader.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Rangers",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-27T22:00:00+00:00",
+            "label": "Sun 12/27, 4:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "This Year’s Market Swings Were So Wild That Even Weatherproof Hedge Funds Were Hit",
+      "summary": "Multimanager funds including Balyasny, Hudson Bay and Walleye were caught off guard in 2026 but tell investors they are responding.",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "This is the month, and this the happy morn, Wherein the Son of Heav'n's eternal King, Of wedded maid and virgin mother born, Our great redemption from above did bring; For so the holy sages once did sing, That He our deadly forfeit should release, And with His Father work us a perpetual peace.",
+      "author": "John Milton"
+    },
+    "history": {
+      "year": 508,
+      "text": "Clovis I, king of the Franks, is baptized into the Catholic faith at Reims, by Saint Remigius."
+    },
+    "spotlight": {
+      "persona": "Dexter",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
