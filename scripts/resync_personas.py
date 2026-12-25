@@ -13,7 +13,7 @@ from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from config import REPORTS_DIR
-from publish import report_files
+from publish import rebuild_index, report_files, write_report_json
 from sections import song
 from sections.spotlight import _save_state, pick_for_week, week_key
 
@@ -48,10 +48,11 @@ def main():
         if s.get("song") is not None:
             s["song"] = song.get_data(d)
         if json.dumps([s.get("spotlight"), s.get("song")]) != before:
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(rep, f, indent=2, ensure_ascii=False)
-                f.write("\n")
+            write_report_json(rep)
             changed += 1
+
+    # the index lists the personas, and the month files repeat every report
+    rebuild_index()
 
     last_wk = week_key(dates[-1])
     _save_state({"spotlight_week": last_wk, "spotlight_persona": week_picks[last_wk]})

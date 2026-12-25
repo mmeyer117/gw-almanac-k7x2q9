@@ -35,7 +35,20 @@
             "venue": "Great American Ball Park",
             "datetime_utc": "2026-08-18T22:40:00+00:00",
             "label": "Today 5:40 PM CT"
-          }
+          },
+          "yesterday_also": [
+            {
+              "opponent": "Reds",
+              "is_home": false,
+              "venue": "Great American Ball Park",
+              "datetime_utc": "2026-08-17T17:40:00+00:00",
+              "team_score": "2",
+              "opp_score": "1",
+              "won": true,
+              "draw": false,
+              "overtime": null
+            }
+          ]
         },
         {
           "team": "City SC",

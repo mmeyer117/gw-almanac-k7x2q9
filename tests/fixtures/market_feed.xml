@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+<channel>
+<title>Sample Markets Feed</title>
+<description>Sample feed written for the tests</description>
+<item>
+<guid isPermaLink="false">SAMPLE-0001</guid>
+<title>Sample Stocks Close Higher After a Calm Session</title>
+<description><![CDATA[<p>Plus, bond yields ease &amp; oil slips. Traders look ahead to a quiet week. A third sentence that the report leaves out.</p>]]></description>
+<link>https://example.com/markets/sample-0001?mod=rss</link>
+<pubDate>Wed, 10 Jun 2026 18:21:00 GMT</pubDate>
+<media:content url="https://example.com/im-0001" medium="image" type="image/jpeg"><media:credit>Sample Credit</media:credit></media:content>
+</item>
+<item>
+<guid isPermaLink="false">SAMPLE-0002</guid>
+<title>Sample Second Headline</title>
+<description>Not the top story.</description>
+<link>https://example.com/markets/sample-0002?mod=rss</link>
+<pubDate>Wed, 10 Jun 2026 15:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

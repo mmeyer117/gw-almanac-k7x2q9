@@ -36,6 +36,30 @@
     return names[persona] || persona;
   }
 
+  /** A team's finished games from the day before, in the order played:
+      nearly always one, two for a doubleheader. Mirrors games_played() in
+      src/publish.py. */
+  window.gamesPlayed = function (t) {
+    var games = (t.yesterday_also || []).slice();
+    if (t.yesterday) games.push(t.yesterday);
+    return games;
+  };
+
+  function resultText(y) {
+    return (y.draw ? "D" : (y.won ? "W" : "L")) + " " + y.team_score + "-" + y.opp_score +
+      (y.overtime ? " (" + y.overtime + ")" : "");
+  }
+
+  /** Mirrors _yesterday_text() in src/sections/stl_sports.py. */
+  function yesterdayText(games) {
+    var where = function (y) { return (y.is_home ? "vs. " : "@ ") + y.opponent; };
+    var sameOpponent = games.every(function (y) { return where(y) === where(games[0]); });
+    if (sameOpponent) {
+      return "Yesterday: " + games.map(resultText).join(", ") + " " + where(games[0]);
+    }
+    return "Yesterday: " + games.map(function (y) { return resultText(y) + " " + where(y); }).join(", ");
+  }
+
   function trimQuote(q) {
     if (q.length <= 250) return q;
     var first = q.split(/(?<=[.!?])\s+/)[0];
@@ -59,13 +83,8 @@
     if (s.stl_sports && s.stl_sports.teams && s.stl_sports.teams.length) {
       var lines = s.stl_sports.teams.map(function (t) {
         var parts = [];
-        if (t.yesterday) {
-          var y = t.yesterday;
-          var res = y.draw ? "D" : (y.won ? "W" : "L");
-          parts.push("Yesterday: " + res + " " + y.team_score + "-" + y.opp_score +
-            (y.overtime ? " (" + y.overtime + ")" : "") + " " +
-            (y.is_home ? "vs. " : "@ ") + y.opponent);
-        }
+        var games = window.gamesPlayed(t);
+        if (games.length) parts.push(yesterdayText(games));
         if (t.next) {
           parts.push("Next: " + t.next.label + " " + (t.next.is_home ? "vs." : "@") + " " + t.next.opponent);
         }

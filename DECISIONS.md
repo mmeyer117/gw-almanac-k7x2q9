@@ -85,6 +85,41 @@ remain. *Reverse by*: deleting `TRAGEDY_PATTERN` filtering in
 A report dated D contains the result of the game played on D-1. The archive
 calendar colors day D-1 with that result, so a dot means "the Cardinals won
 on this day," which is what a calendar reader expects.
+A doubleheader is two results on one day: the index holds them in the order
+played (`"L,W"`) and the calendar shows a dot for each.
+
+### 11. Month files next to the day files (v2.11)
+Stats and Search need every report. One request per day (224 by Dec 2026,
+365 more each year) was the slow part of both. Every report is therefore
+published twice: in its own day file, and in a file for its month.
+- *Why not one file for everything*: it would be rewritten, and downloaded
+  again by every reader, every single day, and it only grows. A month file
+  stops changing when its month ends, so readers keep it and the daily
+  commit stays small.
+- *Why keep the day files*: the day view needs one small file, and it is
+  the path that has to work every morning.
+- The month files are derived, never edited: `rebuild_index()` rewrites
+  them from the day files, and a test fails if the two ever disagree.
+
+### 12. Service worker: network first, no version number (v2.11)
+The first design served the site's own files from a numbered cache and
+needed that number changed by hand with every edit; forget it once and
+readers keep the old site indefinitely. Now the worker asks the network
+for everything and keeps each answer, falling back to the kept copy when
+the network is down, errors, or (for the site's own files) is slower than
+three seconds. It costs a few "not modified" round trips per visit, which
+a page that fetches today's report on every visit was already paying.
+Reports get no time limit: on a slow connection, today's report late is
+better than yesterday's at once.
+
+### 13. Tests on saved samples, apart from the daily run (v2.11)
+The tests never touch the network: each parser is handed a saved sample in
+the shape its source sends, with made-up content. They guard against a
+change to the code breaking a parser; they cannot notice a source changing
+its format (the daily run's own checks and warnings do that). They use the
+standard library only, so the pipeline's locked requirements stay as they
+were, and they run in their own workflow so that no test failure can hold
+up a morning's report.
 
 ---
 

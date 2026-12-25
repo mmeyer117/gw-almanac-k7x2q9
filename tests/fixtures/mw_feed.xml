@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:merriam="https://www.merriam-webster.com/word-of-the-day" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel>
+<title>Merriam-Webster's Word of the Day</title>
+<link>https://www.merriam-webster.com/word-of-the-day</link>
+<description>Sample feed written for the tests</description>
+<lastBuildDate>Wed, 10 Jun 2026 00:00:01 -0400</lastBuildDate>
+<ttl>60</ttl>
+<item>
+<guid isPermaLink="false">sample-2026-06-10</guid>
+<title><![CDATA[lantern]]></title>
+<link><![CDATA[https://www.merriam-webster.com/word-of-the-day/lantern-2026-06-10]]></link>
+<description><![CDATA[<font size="-1" face="arial, helvetica">
+<p> <strong> <font color="#000066">Merriam-Webster's Word of the Day for June 10, 2026 is:</font> </strong> </p>
+<p> <strong>lantern</strong> &#149; \LAN-turn\&nbsp; &#149; <em>noun</em><br />
+<p>A <em>lantern</em> is a light that can be carried, with a case that shields it from wind. The word also names the room at the top of a lighthouse.</p>
+<p>// She hung a <em>lantern</em> by the door before the storm.</p>
+<p><a href="https://www.merriam-webster.com/dictionary/lantern">See the entry ></a></p>
+<p> <strong>Examples:</strong><br />
+<p>"A sample sentence that uses the word <em>lantern</em> once more." — <em>The Sample Gazette</em>, 1 June 2026</p>
+</font>]]></description>
+<pubDate>Wed, 10 Jun 2026 00:00:01 -0400</pubDate>
+</item>
+<item>
+<guid isPermaLink="false">sample-2026-06-09</guid>
+<title><![CDATA[meander]]></title>
+<link><![CDATA[https://www.merriam-webster.com/word-of-the-day/meander-2026-06-09]]></link>
+<description><![CDATA[<font size="-1" face="arial, helvetica">
+<p> <strong> <font color="#000066">Merriam-Webster's Word of the Day for June 9, 2026 is:</font> </strong> </p>
+<p> <strong>meander</strong> &#149; \mee-AN-der\&nbsp; &#149; <em>verb</em><br />
+<p>To <em>meander</em> is to follow a winding course. It can also mean to wander with no fixed aim.</p>
+<p>// The path <em>meanders</em> along the river.</p>
+</font>]]></description>
+<pubDate>Tue, 09 Jun 2026 00:00:01 -0400</pubDate>
+</item>
+</channel></rss>

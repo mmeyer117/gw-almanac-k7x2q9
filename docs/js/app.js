@@ -1,5 +1,9 @@
 /* The Gateway Almanac — vanilla SPA: Today / Archive / Stats.
-   Data: data/index.json + data/reports/YYYY-MM-DD.json (static, committed daily). */
+   Data (static, committed daily):
+     data/index.json                 dates, months, result badges
+     data/reports/YYYY-MM-DD.json    one day; what the day view asks for
+     data/months/YYYY-MM.json        a month of days in one file; what Stats
+                                     and Search ask for */
 (function () {
   "use strict";
 
@@ -13,6 +17,8 @@
     index: null,
     dates: [],          // ascending
     reports: {},        // date -> report
+    loading: {},        // date -> request for that day still on its way
+    months: {},         // month -> request for that month's file
     current: null,      // date shown in day view
     chartsReady: false,
     charts: [],         // live Chart instances to destroy on view change
@@ -45,18 +51,62 @@
     });
   }
 
-  function getReport(date) {
-    if (state.reports[date]) return Promise.resolve(state.reports[date]);
-    return fetchJSON("data/reports/" + date + ".json").then(function (rep) {
-      state.reports[date] = rep;
-      return rep;
-    });
+  function monthOf(date) { return date.slice(0, 7); }
+
+  /** True when the index says there is a month file holding this day. */
+  function inMonthFile(date) {
+    return !!state.index && state.dates.indexOf(date) >= 0 &&
+      (state.index.months || []).indexOf(monthOf(date)) >= 0;
   }
 
+  /** A month of reports in one request. Never fails: a month that can't be
+      had just leaves its days to be asked for one at a time. */
+  function getMonth(month) {
+    if (!state.months[month]) {
+      state.months[month] = fetchJSON("data/months/" + month + ".json").then(function (reports) {
+        Object.keys(reports || {}).forEach(function (d) {
+          var rep = reports[d];
+          if (DATE_RE.test(d) && rep && rep.date === d && !state.reports[d]) state.reports[d] = rep;
+        });
+      }).catch(function () { delete state.months[month]; });
+    }
+    return state.months[month];
+  }
+
+  /** One day. Two askers at once (the day view and the masthead scenery both
+      want today) share one request. With no connection, a day that was never
+      opened can still come from its month's file, which the phone keeps once
+      Stats or Search has been used. */
+  function getReport(date) {
+    if (state.reports[date]) return Promise.resolve(state.reports[date]);
+    if (!state.loading[date]) {
+      state.loading[date] = fetchJSON("data/reports/" + date + ".json").then(function (rep) {
+        delete state.loading[date];
+        state.reports[date] = rep;
+        return rep;
+      }, function (err) {
+        delete state.loading[date];
+        if (!inMonthFile(date)) throw err;
+        return getMonth(monthOf(date)).then(function () {
+          if (state.reports[date]) return state.reports[date];
+          throw err;
+        });
+      });
+    }
+    return state.loading[date];
+  }
+  window.almanacReport = getReport;
+
+  /** Every report: the month files first, then one request for each day
+      they didn't bring (an older index, a file that failed to load). */
   function getAllReports() {
-    return Promise.all(state.dates.map(function (d) {
-      return getReport(d).catch(function () { return null; });
-    })).then(function (list) { return list.filter(Boolean); });
+    var months = {};
+    state.dates.forEach(function (d) { if (inMonthFile(d)) months[monthOf(d)] = 1; });
+    return Promise.all(Object.keys(months).map(getMonth)).then(function () {
+      return Promise.all(state.dates.map(function (d) {
+        return getReport(d).catch(function () { return null; });
+      }));
+    }).then(function (list) { return list.filter(Boolean); });
   }
 
   function parseDate(s) {
@@ -72,6 +122,14 @@
   var TEAM_RECORD = { "Cardinals": ["W", "L"], "Blues": ["W", "L", "OTL"], "City SC": ["W", "L", "D"] };
   var BADGE_LABEL = { W: "win", L: "loss", OTL: "OT/SO loss", D: "draw" };
   var BADGE_CHIP = { W: "W", L: "L", OTL: "OT", D: "D" };
+
+  /** A team's results on one day, in the order played: nearly always one,
+      two for a doubleheader ("L,W" in the index). Only the known result
+      codes come back, so each is safe to use as a class name. */
+  function badgesOn(team, day) {
+    var v = (state.index.team_badges[team] || {})[day];
+    return typeof v === "string" ? v.split(",").filter(function (b) { return BADGE_LABEL[b]; }) : [];
+  }
 
   /** Teams with results, most recently active first. */
   function teamOrder() {
@@ -158,14 +216,13 @@
       if (s.stl_sports && s.stl_sports.teams && s.stl_sports.teams.length) {
         var lines = s.stl_sports.teams.map(function (t) {
           var bits = "";
-          if (t.yesterday) {
-            var y = t.yesterday;
+          window.gamesPlayed(t).forEach(function (y) {   // two for a doubleheader
             var res = y.draw ? "D" : (y.won ? "W" : "L");
             bits += "<div><span class='badge " + res + "'>" + res + "</span>" +
               esc(y.team_score) + "–" + esc(y.opp_score) +
               (y.overtime ? " (" + esc(y.overtime) + ")" : "") + " " +
               (y.is_home ? "vs. " : "@ ") + esc(y.opponent) + "</div>";
-          }
+          });
           if (t.next) {
             bits += "<div class='next-label'>next: <b>" + esc(t.next.label) + "</b> " +
               (t.next.is_home ? "vs. " : "@ ") + esc(t.next.opponent) + "</div>";
@@ -345,9 +402,9 @@
       var has = state.dates.indexOf(ds) >= 0;
       var dots = "";
       teams.forEach(function (team) {
-        var b = (state.index.team_badges[team] || {})[ds];
-        // only the known result codes ever become a class name
-        if (BADGE_LABEL[b]) dots += '<span class="cal-dot ' + b + '" title="' + esc(team + " " + BADGE_LABEL[b]) + '"></span>';
+        badgesOn(team, ds).forEach(function (b) {
+          dots += '<span class="cal-dot ' + b + '" title="' + esc(team + " " + BADGE_LABEL[b]) + '"></span>';
+        });
       });
       if (!dots && has) dots = '<span class="cal-dot"></span>';
       var dot = dots ? '<span class="cal-dots">' + dots + "</span>" : "";
@@ -364,7 +421,7 @@
       '<span><span class="cal-dot L"></span>loss</span>' +
       '<span><span class="cal-dot OTL"></span>OT loss / draw</span>' +
       '<span><span class="cal-dot"></span>no game</span></div>' +
-      '<p class="stat-note" style="text-align:center">one dot per STL team that played</p>';
+      '<p class="stat-note" style="text-align:center">one dot per game an STL team played</p>';
 
     zone.innerHTML = html;
     var prev = document.getElementById("cal-prev");
@@ -391,7 +448,7 @@
     if (s.song) parts.push("song " + s.song.persona);
     if (s.stl_sports) (s.stl_sports.teams || []).forEach(function (t) {
       parts.push(t.team);
-      if (t.yesterday) parts.push(t.yesterday.opponent);
+      window.gamesPlayed(t).forEach(function (y) { parts.push(y.opponent); });
       if (t.next) parts.push(t.next.opponent);
     });
     return parts.join(" • ");
@@ -594,9 +651,10 @@
     });
 
     var teams = teamOrder().map(function (team) {
-      var tb = state.index.team_badges[team] || {};
-      var games = Object.keys(tb).sort().map(function (d) { return { date: d, badge: tb[d] }; })
-        .filter(function (g) { return BADGE_LABEL[g.badge]; });   // known result codes only
+      var games = [];
+      Object.keys(state.index.team_badges[team] || {}).sort().forEach(function (d) {
+        badgesOn(team, d).forEach(function (b) { games.push({ date: d, badge: b }); });
+      });
       var fmt = TEAM_RECORD[team] || ["W", "L"];
       function rec(list) {
         return fmt.map(function (code) {

@@ -13,7 +13,7 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from config import REPORTS_DIR
-from publish import rebuild_index, report_files
+from publish import rebuild_index, report_files, write_report_json
 from sections import stl_sports
 
 
@@ -47,9 +47,7 @@ def main():
         new = stl_sports.get_data(d, events_override=events)
         if new != rep["sections"].get("stl_sports"):
             rep["sections"]["stl_sports"] = new
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(rep, f, indent=2, ensure_ascii=False)
-                f.write("\n")
+            write_report_json(rep)
             changed += 1
 
     index = rebuild_index()

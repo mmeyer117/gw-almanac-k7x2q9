@@ -1,5 +1,45 @@
 # Changelog
 
+## v2.11 — 2026-12-25
+
+Speed, upkeep and one correctness fix. On an ordinary day the report reads
+exactly as before.
+
+- **Stats and Search ask for 8 files, not 224.** Every report is now also
+  published in one file per month (`docs/data/months/YYYY-MM.json`), rebuilt
+  from the day files by `rebuild_index()`. Stats and Search load the month
+  files, and fall back to single days only where a month file is missing.
+  The day view still reads the small day file. Once Stats or Search has
+  been opened, the whole archive can be read with no connection. The
+  publish job's file check allows the new path.
+- **No cache version to bump.** The service worker served the site's own
+  files from a numbered cache (`ga-v10`), so a change reached nobody until
+  that number was changed by hand. It now asks the network first and keeps
+  every answer; the kept copy is used when the network is down, answers
+  with an error, or takes longer than three seconds. A change to the site
+  reaches readers on their next visit.
+- **Doubleheaders.** Only the last game of a doubleheader was reported, and
+  the season record in Stats missed the other one. Every finished game is
+  now reported (`Yesterday: L 3-4, L 2-10 vs. Brewers`), the calendar shows
+  one dot per game, and the three 2026 doubleheaders already in the archive
+  have had their first game added (Cardinals: 119 games counted, was 116).
+  The earlier game sits under a new key, `yesterday_also`, which is only
+  present on such days.
+- **Tests.** `tests/` checks the parsers against saved samples, the publish
+  step, the rule for when a morning's report may be published, and the
+  site's own files: everything the page and the offline shell name exists,
+  the page's policy and code name no outside host, and the month files say
+  what the day files say. No network, well under a second. They run on
+  every pull request and every push of code (`.github/workflows/tests.yml`),
+  apart from the daily report, which they can neither stop nor delay.
+- Today's report was requested twice on every page load, once by the day
+  view and once by the masthead scenery. The two now share one request.
+- The scripts that rewrite day files go through one writer, and
+  `resync_personas.py` rebuilds the index and month files as well.
+- Looked at and left alone: asking ESPN's scoreboard for a range of dates
+  in one request. It answers a range with HTTP 400, so it stays one
+  request per day.
+
 ## v2.10 — 2026-12-24
 
 Privacy follow-ups to the v2.9 review. No change to the report format or

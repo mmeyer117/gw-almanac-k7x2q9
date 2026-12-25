@@ -18,9 +18,14 @@ fabricate pitchers, goalies, lineups, or series framing. Postponed and
 canceled games are dropped rather than advertised. A knockout game level
 after extra time is a win or a loss on penalties ("PK"), not a draw.
 
+Doubleheaders: every finished game from yesterday is reported. The last one
+is "yesterday", as on any other day; the ones before it are listed, in the
+order played, under "yesterday_also" (a key that is only there when needed).
+
 `events_override` lets the backfill inject a pre-fetched, cached event list
-per team (from date-range scoreboard queries) instead of hitting the API for
-every backdated day.
+per team instead of hitting the API for every backdated day. (The scoreboard
+takes one date per request: a date range is answered with HTTP 400, checked
+2026-12-25.)
 """
 from datetime import timedelta
 
@@ -204,13 +209,13 @@ def _team_data(team_name, report_date, events):
     # For a backdated report, a since-completed game on/after the report date
     # was still "upcoming" from that morning's perspective.
     historical = report_date < now_ct().date()
-    yesterdays_game = None
+    yesterdays_games = []   # in the order played; two for a doubleheader
     next_game = None
 
     for p in parsed:
         game_date_ct = to_ct(p["datetime_utc"]).date()
         if p["completed"] and game_date_ct == yesterday:
-            yesterdays_game = p  # keep the latest (handles doubleheaders)
+            yesterdays_games.append(p)
         upcoming = (game_date_ct > report_date) or (
             game_date_ct == report_date and (historical or not p["completed"]))
         if upcoming and next_game is None:
@@ -219,8 +224,9 @@ def _team_data(team_name, report_date, events):
     if next_game and (to_ct(next_game["datetime_utc"]).date() - report_date).days > NEXT_GAME_WINDOW_DAYS:
         next_game = None
 
-    if not yesterdays_game and not next_game:
+    if not yesterdays_games and not next_game:
         return None
+    yesterdays_game = yesterdays_games[-1] if yesterdays_games else None
 
     def _ser(p, with_score):
         if not p:
@@ -239,12 +245,15 @@ def _team_data(team_name, report_date, events):
             out["label"] = game_time_label(dt_ct, report_date, time_tbd=p["time_tbd"])
         return out
 
-    return {
+    out = {
         "team": team_name,
         "emoji": info["emoji"],
         "yesterday": _ser(yesterdays_game, with_score=True),
         "next": _ser(next_game, with_score=False),
     }
+    if len(yesterdays_games) > 1:
+        out["yesterday_also"] = [_ser(p, with_score=True) for p in yesterdays_games[:-1]]
+    return out
 
 
 def get_data(report_date, events_override=None):
@@ -268,21 +277,38 @@ def get_data(report_date, events_override=None):
     return {"teams": teams_out} if teams_out else None
 
 
+def _result_text(y):
+    """'W 5-3' / 'L 2-3 (OT)' / 'D 1-1'."""
+    if y.get("draw"):
+        outcome = "D"
+    else:
+        outcome = "W" if y.get("won") else "L"
+    ot = f" ({y['overtime']})" if y.get("overtime") else ""
+    return f"{outcome} {y['team_score']}-{y['opp_score']}{ot}"
+
+
+def _yesterday_text(games):
+    """'Yesterday: W 5-3 vs. Cubs'. A doubleheader against one opponent reads
+    'Yesterday: L 2-4, W 5-3 vs. Cubs'; anything else lists each game in full.
+    Mirrored by yesterdayText() in docs/js/share.js."""
+    def where(y):
+        return ("vs. " if y["is_home"] else "@ ") + y["opponent"]
+    if len({where(y) for y in games}) == 1:
+        return "Yesterday: " + ", ".join(_result_text(y) for y in games) + " " + where(games[-1])
+    return "Yesterday: " + ", ".join(f"{_result_text(y)} {where(y)}" for y in games)
+
+
 def format_text(data):
     if not data or not data.get("teams"):
         return None
     lines = []
     for t in data["teams"]:
         parts = []
-        y = t.get("yesterday")
-        if y:
-            if y.get("draw"):
-                outcome = "D"
-            else:
-                outcome = "W" if y.get("won") else "L"
-            loc = "vs. " if y["is_home"] else "@ "
-            ot = f" ({y['overtime']})" if y.get("overtime") else ""
-            parts.append(f"Yesterday: {outcome} {y['team_score']}-{y['opp_score']}{ot} {loc}{y['opponent']}")
+        games = list(t.get("yesterday_also") or [])
+        if t.get("yesterday"):
+            games.append(t["yesterday"])
+        if games:
+            parts.append(_yesterday_text(games))
         n = t.get("next")
         if n:
             loc = "vs." if n["is_home"] else "@"

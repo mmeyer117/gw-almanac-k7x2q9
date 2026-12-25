@@ -1,0 +1,11 @@
+{"events": [
+  {"year": 2015, "text": "A sample bridge opens to traffic.", "pages": []},
+  {"year": 1969, "text": "A sample broadcast replays the moon landing for schools.", "pages": []},
+  {"year": 1950, "text": "A sample notice tells readers to visit www.example.com for more.", "pages": []},
+  {"year": 1901, "text": "A sample storm kills forty people along the coast.", "pages": []},
+  {"year": 1889, "text": "A sample power line carries electricity between two towns for the first time.", "pages": []},
+  {"year": 1215, "text": "A sample charter is sealed in a meadow.", "pages": []},
+  {"year": -44, "text": "A sample senate meets in a theatre.", "pages": []},
+  {"year": "1900", "text": "A sample entry whose year is not a number.", "pages": []},
+  {"year": 1800, "text": "", "pages": []}
+]}

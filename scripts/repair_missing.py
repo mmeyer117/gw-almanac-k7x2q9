@@ -15,7 +15,7 @@ from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
 from config import REPORTS_DIR
-from publish import rebuild_index, report_files
+from publish import rebuild_index, report_files, write_report_json
 from sections import history, market, quote, word
 
 RETRYABLE = {
@@ -54,9 +54,7 @@ def main():
                 still_missing.append(f"{d} {key}")
             time.sleep(1.5)
         if changed:
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(rep, f, indent=2, ensure_ascii=False)
-                f.write("\n")
+            write_report_json(rep)
 
     rebuild_index()
     print(f"\nrepaired sections: {fixed}")

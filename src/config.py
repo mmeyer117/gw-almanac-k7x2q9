@@ -19,6 +19,7 @@ PRIVATE_PATH = os.path.join(ROOT, "config", "private.local.json")
 STATE_PATH = os.path.join(ROOT, "state.json")
 DOCS_DATA_DIR = os.path.join(ROOT, "docs", "data")
 REPORTS_DIR = os.path.join(DOCS_DATA_DIR, "reports")
+MONTHS_DIR = os.path.join(DOCS_DATA_DIR, "months")
 MESSAGES_DIR = os.path.join(ROOT, "messages")
 
 SITE_NAME = "The Gateway Almanac"

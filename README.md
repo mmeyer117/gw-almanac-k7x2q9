@@ -25,8 +25,11 @@ scripts/             backfill.py (historical days), repair_missing.py
 config/              personas.json (public) · private.local.json (gitignored)
 docs/                the static site — GitHub Pages serves this directory
 docs/data/reports/   one JSON per day (personas only, no private names)
+docs/data/months/    the same reports, one file per month (what Stats and Search load)
 docs/fonts/          the three typefaces, served by the site (licence: OFL.txt)
+tests/               the tests: no network, saved samples in tests/fixtures/
 .github/workflows/   daily.yml — early-morning Central, DST-safe, commits the day's data
+                     tests.yml — runs tests/ on pull requests and pushes of code
 requirements.in      what the pipeline imports
 requirements.txt     the same, locked to exact versions with file hashes
 state.json           weekly spotlight persistence (persona name only)
@@ -41,6 +44,7 @@ venv\Scripts\python src\main.py              # today: print + publish JSON
 venv\Scripts\python src\main.py --date 2026-05-20   # regenerate a past day
 venv\Scripts\python scripts\backfill.py 2026-05-12 2026-06-10   # fills missing days only
 python -m http.server 4173 --directory docs  # then open http://localhost:4173
+venv\Scripts\python -m unittest discover -s tests   # the tests (a second, no network)
 ```
 
 On macOS/Linux swap `venv\Scripts\` for `venv/bin/`.

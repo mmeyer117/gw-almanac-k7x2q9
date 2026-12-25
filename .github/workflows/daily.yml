@@ -141,8 +141,10 @@ jobs:
           # Whatever the generate job produced, only report data may be
           # committed: plain JSON files in the expected places. Anything
           # else (a page, a script, a link to another file) stops the run.
+          # tests/test_publish.py reads the next-but-one line and checks it
+          # against the files src/publish.py writes: change the two together.
           CHANGED=$(git diff --cached --name-only)
-          UNEXPECTED=$(echo "$CHANGED" | grep -vE '^(state\.json|docs/data/index\.json|docs/data/reports/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json)?$' || true)
+          UNEXPECTED=$(echo "$CHANGED" | grep -vE '^(state\.json|docs/data/index\.json|docs/data/reports/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|docs/data/months/[0-9]{4}-[0-9]{2}\.json)?$' || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "::error::The generate job produced files that are not report data."
             echo "$UNEXPECTED"

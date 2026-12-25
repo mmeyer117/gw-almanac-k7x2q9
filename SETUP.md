@@ -87,10 +87,17 @@ venv\Scripts\python src\main.py --no-publish      # preview today without writin
 venv\Scripts\python src\main.py                   # full local run (writes JSON + messages\today.txt)
 venv\Scripts\python scripts\backfill.py 2026-05-12 2026-06-10
 python -m http.server 4173 --directory docs       # local site preview
+venv\Scripts\python -m unittest discover -s tests  # the tests: run before pushing
 ```
 
 `messages\today.txt` (real names) is gitignored; copy from there if you ran
 locally, or use the site's Copy for chat button.
+
+A change to the site (anything in `docs/` but the data) needs nothing beyond
+the commit: readers get the new files on their next visit, and there is no
+cache number to bump. A file that is added or renamed should be listed in
+`SHELL` in `docs/sw.js` so that it is kept for offline use; the tests check
+that list against what the page loads.
 
 `pip install -r requirements.txt` installs the exact locked versions and
 checks every file's hash. To change or update a package, edit

@@ -623,15 +623,17 @@
   }
 
   function readTodaysGames() {
-    fetch("data/reports/" + localISO(today) + ".json", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    if (!window.almanacReport) return;   // app.js, loaded before this file
+    // the same request the day view makes, not a second one
+    window.almanacReport(localISO(today))
       .then(function (rep) {
         var teams = rep && rep.sections && rep.sections.stl_sports && rep.sections.stl_sports.teams || [];
         var playing = [], won = [];
         teams.forEach(function (t) {
           if (!TEAM_COLORS[t.team]) return;
           if (t.next && /^Today\b/.test(t.next.label || "")) playing.push(t.team);
-          if (t.yesterday && t.yesterday.won === true) won.push(t.team);
+          var games = (t.yesterday_also || []).concat(t.yesterday || []);
+          if (games.some(function (g) { return g.won === true; })) won.push(t.team);
         });
 
         if (playing.length) {
