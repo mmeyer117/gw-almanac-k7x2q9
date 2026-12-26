@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-26",
+  "display_date": "Saturday, December 26, 2026",
+  "generated_at": "2026-12-26T12:00:19+00:00",
+  "sections": {
+    "word": {
+      "word": "corollary",
+      "part_of_speech": "noun",
+      "definition": "Corollary is a formal word that usually refers to something that naturally follows or results from another thing.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/corollary-2026-12-26"
+    },
+    "sports_fact": {
+      "text": "The Blues reached the Stanley Cup Final in each of their first three seasons (1968-70) — and were swept all three times. It took 49 more years to win it.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Rangers",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-27T22:00:00+00:00",
+            "label": "Tomorrow 4:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "The Premium Card War Is Coming With a Steep Price Tag for American Express",
+      "summary": "Card companies have stepped up their courtship of customers willing to pay $500 or more in annual fees.",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "The age in which we live, marked by extraordinary technological advances but also by so many contradictions, demands an awakening of our consciences. The message of Christ's birth comes to meet us, as it were, with a wake-up call: God became man for us. Let us wake up, let us rise, and let us recover our awareness of what it means to be human and to act with humanity!",
+      "author": "Pope Leo XIV"
+    },
+    "history": {
+      "year": 1825,
+      "text": "Advocates of liberalism in Russia rise up against Czar Nicholas I in the Decembrist revolt, but are later suppressed."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Max"
+    }
+  }
+}
