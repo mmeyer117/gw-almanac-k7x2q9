@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-27",
+  "display_date": "Sunday, December 27, 2026",
+  "generated_at": "2026-12-27T12:00:22+00:00",
+  "sections": {
+    "word": {
+      "word": "enhance",
+      "part_of_speech": "verb",
+      "definition": "To enhance something is to increase or improve it.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/enhance-2026-12-27"
+    },
+    "sports_fact": {
+      "text": "Brett Hull scored 86 goals for the Blues in 1990-91 — the most ever by anyone not named Gretzky.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Rangers",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-27T22:00:00+00:00",
+            "label": "Today 4:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Luxury’s Hottest Growth Trend Is Off-Limits to Investors",
+      "summary": "Demand for clothing and handbags from luxury brands’ old collections is stronger than for their new ones.",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "The desire not to destroy the palace but to move into it oneself has always been the occupational curse of revolutionaries.",
+      "author": "Wilfrid Sheed"
+    },
+    "history": {
+      "year": 1688,
+      "text": "The Dutch Guards, commanded by Count Solms, enter London and occupy the Palace of Whitehall and St James's Palace, securing the capital for William of Orange during the 1688 invasion of England."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
