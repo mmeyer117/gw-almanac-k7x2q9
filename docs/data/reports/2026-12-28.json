@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-28",
+  "display_date": "Monday, December 28, 2026",
+  "generated_at": "2026-12-28T12:00:25+00:00",
+  "sections": {
+    "word": {
+      "word": "umbra",
+      "part_of_speech": "noun",
+      "definition": "Umbra is used to refer to a conical shadow that excludes light from a given source or more specifically, the conical part of the shadow of a celestial body excluding all light from the primary source.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/umbra-2026-12-28"
+    },
+    "sports_fact": {
+      "text": "On December 28, 1958, the Colts beat the Giants 23-17 in the NFL's first sudden-death overtime — 'The Greatest Game Ever Played,' the broadcast that made pro football America's TV sport.",
+      "sport": "football"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Rangers",
+            "is_home": true,
+            "venue": "Enterprise Center",
+            "datetime_utc": "2026-12-27T22:00:00+00:00",
+            "team_score": "2",
+            "opp_score": "4",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Avalanche",
+            "is_home": false,
+            "venue": "Ball Arena",
+            "datetime_utc": "2026-12-30T02:00:00+00:00",
+            "label": "Tomorrow 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba",
+      "summary": "Trump's decision not to veto chip bill weighs on semiconductor stocks",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "Art is the only work open to people who can't get along with others and still want to be special.",
+      "author": "Alasdair Gray"
+    },
+    "history": {
+      "year": 1885,
+      "text": "The Indian National Congress is founded in Bombay Presidency, British India."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": true
+    },
+    "song": {
+      "persona": "Eli"
+    }
+  }
+}
