@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "display_date": "Tuesday, December 29, 2026",
+  "generated_at": "2026-12-29T12:00:18+00:00",
+  "sections": {
+    "word": {
+      "word": "stoic",
+      "part_of_speech": "adjective",
+      "definition": "Stoic describes someone who shows very little emotion especially in response to a painful or distressing situation.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/stoic-2026-12-29"
+    },
+    "sports_fact": {
+      "text": "Bobby Orr is the only defenseman ever to lead the NHL in scoring — and he did it twice.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Avalanche",
+            "is_home": false,
+            "venue": "Ball Arena",
+            "datetime_utc": "2026-12-30T02:00:00+00:00",
+            "label": "Today 8:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Treasury Yields Rise as Investors Shrug Off Cuba Strikes",
+      "summary": "High borrowing costs and uncertainty around the fate of the AI trade weigh on stocks",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "We have entered upon a new career, that of free and unrestricted exchange, so far as lies in our power to promote it, with all the nations of the world. For the ancient strife of territorial acquisition we are labouring, I trust and believe, to substitute another, a peaceful and a fraternal strife among nations, the honest and the noble race of industry and art.",
+      "author": "William Ewart Gladstone"
+    },
+    "history": {
+      "year": 1860,
+      "text": "The launch of HMS Warrior, with her combination of screw propeller, iron hull and iron armour, renders all previous warships obsolete."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Archie"
+    }
+  }
+}
