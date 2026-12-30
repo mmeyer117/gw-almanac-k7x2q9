@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-30",
+  "display_date": "Wednesday, December 30, 2026",
+  "generated_at": "2026-12-30T12:00:19+00:00",
+  "sections": {
+    "word": {
+      "word": "babel",
+      "part_of_speech": "noun",
+      "definition": "The word babel (sometimes capitalized Babel ) refers to a confused mixture of sounds or voices.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/babel-2026-12-30"
+    },
+    "sports_fact": {
+      "text": "The 1919 Stanley Cup Final was cancelled mid-series due to the influenza pandemic — one of only two years the Cup has not been awarded.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": {
+            "opponent": "Avalanche",
+            "is_home": false,
+            "venue": "Ball Arena",
+            "datetime_utc": "2026-12-30T02:00:00+00:00",
+            "team_score": "3",
+            "opp_score": "5",
+            "won": false,
+            "draw": false,
+            "overtime": null
+          },
+          "next": {
+            "opponent": "Golden Knights",
+            "is_home": false,
+            "venue": "T-Mobile Arena",
+            "datetime_utc": "2026-12-31T20:00:00+00:00",
+            "label": "Tomorrow 2:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Nasdaq Futures Edge Up Ahead of Fed Minutes",
+      "summary": "Investors await clues on interest-rate trajectory next year",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "It goes without saying that when survival is threatened, struggles erupt between peoples, and unfortunate wars between nations result.",
+      "author": "Hideki Tojo"
+    },
+    "history": {
+      "year": 1987,
+      "text": "Stella Sigcau, Prime minister of the South African Bantustan of Transkei, is ousted from power in a bloodless military coup led by General Bantu Holomisa."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Dexter"
+    }
+  }
+}
