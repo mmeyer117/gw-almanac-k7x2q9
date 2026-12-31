@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-31",
+  "display_date": "Thursday, December 31, 2026",
+  "generated_at": "2026-12-31T12:00:23+00:00",
+  "sections": {
+    "word": {
+      "word": "auspicious",
+      "part_of_speech": "adjective",
+      "definition": "Something described as auspicious is full of promise, showing or suggesting that future success or good results are likely.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/auspicious-2026-12-31"
+    },
+    "sports_fact": {
+      "text": "The 'Original Six' era — just six NHL teams — lasted 25 years, until 1967, when the league doubled overnight and the expansion St. Louis Blues were born.",
+      "sport": "hockey"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Golden Knights",
+            "is_home": false,
+            "venue": "T-Mobile Arena",
+            "datetime_utc": "2026-12-31T20:00:00+00:00",
+            "label": "Today 2:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Stock Market Today: Trump Drives Markets With Oil and Copper Jump",
+      "summary": "Stocks set to dip on final session of year",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "I am certain that a solution of the general problem of peace must rest on broad and basic understanding on the part of its peoples. Great single endeavors like a League of Nations, a United Nations, and undertakings of that character, are of great importance and in fact absolutely necessary, but they must be treated as steps toward the desired end. We must depend in large measure on the impartiality of those who teach. Their approach must be on a scientific basis in order to present the true facts. The scientists, no matter of what nationality, make a common approach to their problems.",
+      "author": "George Marshall"
+    },
+    "history": {
+      "year": 1994,
+      "text": "The First Chechen War: The Russian Ground Forces begin a New Year's storming of Grozny."
+    },
+    "spotlight": {
+      "persona": "Eli",
+      "is_new": false
+    },
+    "song": {
+      "persona": "Porter"
+    }
+  }
+}
