@@ -1,2 +1,2 @@
 # Only for scripts/make_brand_assets.py (never installed by the daily workflow).
-pillow>=10
+pillow>=13.0.0
