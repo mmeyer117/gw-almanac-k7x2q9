@@ -1,0 +1,50 @@
+{
+  "date": "2027-01-02",
+  "display_date": "Saturday, January 2, 2027",
+  "generated_at": "2027-01-02T12:00:17+00:00",
+  "sections": {
+    "word": {
+      "word": "polymath",
+      "part_of_speech": "noun",
+      "definition": "A polymath is a person of encyclopedic learning, or in other words someone who knows a lot about many different things.",
+      "url": "https://www.merriam-webster.com/word-of-the-day/polymath-2027-01-02"
+    },
+    "sports_fact": {
+      "text": "Michael Phelps won 28 Olympic medals, 23 of them gold. As a country, he would rank in the top 40 all-time gold medal table.",
+      "sport": "olympics"
+    },
+    "stl_sports": {
+      "teams": [
+        {
+          "team": "Blues",
+          "emoji": "🏒",
+          "yesterday": null,
+          "next": {
+            "opponent": "Wild",
+            "is_home": false,
+            "venue": "Grand Casino Arena",
+            "datetime_utc": "2027-01-03T00:00:00+00:00",
+            "label": "Today 6:00 PM CT"
+          }
+        }
+      ]
+    },
+    "market": {
+      "headline": "Hometown Banks Across America Are Hard-Pressed to Find Their Next CEO",
+      "summary": "Once coveted for its celebrity-like status, the top job at many regional and community banks is losing candidates to more glamorous areas of finance.",
+      "source": "WSJ Markets"
+    },
+    "quote": {
+      "text": "When we realize that our lives are one with the great and eternal life of the universe, we are the Buddha. The purpose of Buddhism is to enable all people to come to this realization.",
+      "author": "Daisaku Ikeda"
+    },
+    "history": {
+      "year": 1942,
+      "text": "The Federal Bureau of Investigation (FBI) obtains the conviction of 33 members of a German spy ring headed by Fritz Joubert Duquesne in the largest espionage case in United States history; Also known as the Duquesne Spy Ring."
+    },
+    "spotlight": null,
+    "song": {
+      "persona": "Porter"
+    }
+  }
+}
